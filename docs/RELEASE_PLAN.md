@@ -22,6 +22,10 @@ The [version guide](VERSION_PLAN.md) indexes the sequence by user outcome.
 The [assistant plan](AI_ASSISTANTS.md) defines the required pre-1.0 tasks,
 third-party model lifecycle and live evaluation rules. AI is optional for every
 installation. Shipping the tested local path is a requirement for 1.0.
+The [post-quantum policy](POST_QUANTUM.md) applies from v0.1.0.
+Its numbered safety gates are mandatory. No compatibility exception,
+blocked provider, optional integration or pentest batch waives a required
+1.0 result. Review the policy again when guidance or support changes.
 The first release remains v0.1.0. Unreleased work was reordered before the
 first tag. Once a version has evidence or a tag, its identity is permanent.
 
@@ -74,6 +78,8 @@ branch push. Neither is required to request the initial pentest.
   and, for every claimed integration, live supported provider versions; mocks
   and skipped scenarios cannot establish support;
 - a current SBOM and supply-chain review;
+- a cryptographic inventory delta or explicit no-change review, relevant
+  live protection evidence and a check for expired migration exceptions;
 - release notes, limitations, migration/rollback instructions, and explicit
   non-claims;
 - GitHub CI success and CodeQL default setup review;
@@ -109,10 +115,12 @@ Goal: Establish the serious workspace and policy baseline.
 
 Deliverables:
 
+- Record the mandatory post-quantum baseline and exposure priorities in the security policy before runtime development.
 - Pinned Rust 1.101.0; EUPL-1.2; modular crates; CI; security, licensing, toolchain, modularity, threat, and release documentation; crates.io publication disabled.
 
 Verification:
 
+- Check the planned versus implemented inventory against the actual workspace. The foundation must make no post-quantum support claim.
 - Run the full local gate, host tests, manifest policy test, and README/document-link checks.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -121,11 +129,55 @@ Exit criteria:
 - All seven packages build privately on the pinned compiler and the CLI reports foundation-only scope.
 - `v0.1.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.2.0 — Release Evidence Gate
+### v0.1.1 — Cryptographic inventory and exposure register
 
 Status: planned.
 
 Prerequisites: v0.1.0
+
+Goal: Make every use of cryptography visible before dependency selection.
+
+Deliverables:
+
+- Record a machine-readable inventory of current and planned purposes, trust owners, providers, formats, external hops and data lifetimes. Separate product, build, platform and third-party controls.
+
+Verification:
+
+- Reconcile the seven-package workspace, build tooling and roadmap. Label absent implementations and unknown external controls explicitly.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Every boundary has an owner and review point. Neither a blank register nor an absent implementation counts as protected.
+- `v0.1.1 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.1.2 — Post-quantum migration policy
+
+Status: planned.
+
+Prerequisites: v0.1.1
+
+Goal: Set mandatory protection targets before choosing providers.
+
+Deliverables:
+
+- Adopt the post-quantum policy, prioritise captured traffic and long-lived secrets, define trust lifetimes, profile floors, standards review dates, expiry and treatment of legacy reads.
+
+Verification:
+
+- Classify a public page, sign-in, offline update, long-retained backup and external payment endpoint. Review the current EU, NIST and IETF sources.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A reviewer can distinguish key establishment, authentication, signing and stored-data protection. Compatibility cannot satisfy a mandatory gate.
+- `v0.1.2 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.2.0 — Release Evidence Gate
+
+Status: planned.
+
+Prerequisites: v0.1.0, v0.1.2
 
 Goal: Make a release claim impossible without its evidence.
 
@@ -213,7 +265,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.4.0, v0.5.0
+Prerequisites: v0.4.0, v0.5.0, v0.1.2
 
 Goal: Identify blocked implementation paths before choosing providers.
 
@@ -230,6 +282,28 @@ Exit criteria:
 
 - Each boundary has an owner, evidence and a viable candidate or explicit blocker. Admission still requires discussion.
 - `v0.6.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.6.1 — Post-quantum provider feasibility
+
+Status: planned.
+
+Prerequisites: v0.6.0, v0.1.2
+
+Goal: Find conflicts before committing to a cryptographic stack.
+
+Deliverables:
+
+- Survey maintained TLS, ML-KEM, ML-DSA, alternative SLH-DSA and key-service implementations by target, feature graph, trust boundary, key custody and resource needs. Record standards status and errata.
+
+Verification:
+
+- Reproduce candidate graphs including native and optional components, examine direct and transitive zeroize restrictions and check that no product dependency was added.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Each required primitive has a review path or a named blocker. No homemade cryptography or policy waiver substitutes for admission.
+- `v0.6.1 implementation stop reached. Run pentest for this exact commit.`
 
 ### v0.7.0 — No-Publish Gate
 
@@ -347,7 +421,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.11.0, v0.6.0
+Prerequisites: v0.11.0, v0.6.0, v0.6.1
 
 Goal: Establish proportional secret-memory handling through the project-owned `sanitization` crate without admitting `zeroize`.
 
@@ -431,11 +505,33 @@ Exit criteria:
 - Every subsequent milestone must register its requirements and scenarios in the same change; traceability is never reconstructed retrospectively.
 - `v0.15.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.15.1 — Cryptographic inventory drift gate
+
+Status: planned.
+
+Prerequisites: v0.15.0, v0.6.1
+
+Goal: Keep the register current throughout development.
+
+Deliverables:
+
+- Connect crypto usage records to the scenario registry, provider admissions, build manifests, endpoints and signed evidence when available. Require a reviewed delta or explicit no-change result per release.
+
+Verification:
+
+- Exercise new unmanaged keys, a changed protocol, expired compatibility, unknown provider, missing evidence and a truthful foundation-only state.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An unreviewed cryptographic change fails validation. Planned entries cannot be promoted by metadata alone.
+- `v0.15.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.16.0 — Runnable Skeleton
 
 Status: planned.
 
-Prerequisites: v0.15.0
+Prerequisites: v0.15.0, v0.15.1
 
 Goal: Produce one truthful binary without implying CMS functionality.
 
@@ -1073,16 +1169,39 @@ Exit criteria:
 - The decoder consumes exactly one canonical frame and rejects ambiguous trailing data.
 - `v0.44.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.44.1 — Algorithm-agile wire and storage contracts
+
+Status: planned.
+
+Prerequisites: v0.44.0, v0.15.1
+
+Goal: Avoid binding persistent formats to conventional key or signature sizes.
+
+Deliverables:
+
+- Define versioned suite and parameter identifiers, purpose, key generation, policy epoch and bounded variable-length fields for CMS envelopes. Follow provider protocols unchanged.
+
+Verification:
+
+- Round-trip large representative keys, signatures and certificate chains across portable targets. Reject ambiguous suites, overflow, unknown mandatory algorithms and truncation.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No persisted schema assumes a fixed classical size. Unknown requirements are rejected before use.
+- `v0.44.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.45.0 — Cryptographic Provider Admission Framework
 
 Status: planned.
 
-Prerequisites: v0.44.0, v0.6.0
+Prerequisites: v0.44.0, v0.6.0, v0.44.1
 
 Goal: Standardize admission, identity, self-test, failure, and agility for signature, AEAD, MAC, KDF, and key-operation providers.
 
 Deliverables:
 
+- Include key establishment, explicit policy floors and separate authentication evidence alongside signature and symmetric operations.
 - Algorithm/provider/version/key-reference descriptors; exact input/output contracts; known-answer and startup self-tests; allowlists; hardware/OS/service/software provider boundaries; failure/no-fallback policy; operation handles; migration/agility and evidence schema.
 
 Verification:
@@ -1094,6 +1213,116 @@ Exit criteria:
 
 - Later authentication, TLS, package, webhook, backup, payment, and release features cannot call cryptography outside an admitted typed provider boundary.
 - `v0.45.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.45.1 — ML-KEM provider admission
+
+Status: planned.
+
+Prerequisites: v0.45.0, v0.6.1
+
+Goal: Select a reviewed key-establishment implementation for the reference transport.
+
+Deliverables:
+
+- Review the exact FIPS 203 implementation and parameter set exposed by the intended transport provider, key isolation, self-tests, supported targets, dependencies and applicable errata. Require user approval.
+
+Verification:
+
+- Check upstream conformance evidence, reproduce the selected feature graph and inspect provider failure behavior.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An admitted provider is pinned or dependent work stops. No raw KEM operation is exposed to themes or plugins.
+- `v0.45.1 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.45.2 — Key-establishment provider conformance
+
+Status: planned.
+
+Prerequisites: v0.45.1
+
+Goal: Verify actual provider behavior before transport integration.
+
+Deliverables:
+
+- Bind the provider identity and capabilities to the portable descriptor. Use provider-owned test interfaces and published conformance vectors without exporting production secrets.
+
+Verification:
+
+- Execute known-answer and interoperability tests on supported hosts. Check startup self-test failure and unsupported parameter refusal.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The approved implementation passes reproducible functional tests. This is not a TLS support claim.
+- `v0.45.2 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.45.3 — Post-quantum signature provider admission
+
+Status: planned.
+
+Prerequisites: v0.45.0, v0.6.1
+
+Goal: Select a maintained signing and verification provider.
+
+Deliverables:
+
+- Review ML-DSA under FIPS 204 for the mandatory reference path, key storage, offline verifier availability, platform limits, errata and feature graph. Document the FIPS 205 alternative separately.
+
+Verification:
+
+- Reproduce dependencies and signed upstream fixtures. Check target and licence coverage with the user before admission.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An exact approved signing provider and verifier are recorded. SLH-DSA cannot be silently substituted.
+- `v0.45.3 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.45.4 — Post-quantum signature adapter
+
+Status: planned.
+
+Prerequisites: v0.45.3, v0.44.1
+
+Goal: Keep signing authority distinct from public verification.
+
+Deliverables:
+
+- Add typed signing handles and verification-only operations for approved purposes with explicit suite policy, key identity and bounded inputs. Leave cryptographic operations to the admitted library.
+
+Verification:
+
+- Verify published vectors and reject wrong purpose, unknown key generation, altered data, malformed signatures and use of verification-only credentials to sign.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A successful result identifies the exact permitted signer, suite, purpose and bytes.
+- `v0.45.4 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.45.5 — Independent signature interoperability
+
+Status: planned.
+
+Prerequisites: v0.45.4
+
+Goal: Establish external compatibility before using signatures for trust.
+
+Deliverables:
+
+- Maintain independent signer and verifier fixtures for the pinned profile, including offline verification on each claimed target.
+
+Verification:
+
+- Verify real signatures in both directions with independent tooling, restart disconnected and test missing mandatory components.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No support claim rests on a self-round-trip or a simulated provider.
+- `v0.45.5 implementation stop reached. Run pentest for this exact commit.`
 
 ### v0.46.0 — Digest Provider And Domain-Separated Roots
 
@@ -2111,11 +2340,33 @@ Exit criteria:
 - No control claims encryption, signing, or erasure without a named provider boundary, key lifecycle, recovery consequence, and executable evidence.
 - `v0.91.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.91.1 — Key protection and migration policy
+
+Status: planned.
+
+Prerequisites: v0.91.0, v0.45.2, v0.45.5
+
+Goal: Protect long-lived keys and retirement decisions.
+
+Deliverables:
+
+- Inventory wrapping and recovery mechanisms, identify public-key dependencies and approve maintained symmetric or post-quantum-capable protection profiles. Define write cutoffs, read-only legacy windows and bounded migration jobs.
+
+Verification:
+
+- Simulate policy changes, overlapping generations, an unavailable key service and an expired legacy read permission.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- New writes require the current protection floor. Every legacy dependency has a migration owner, deadline and recovery decision.
+- `v0.91.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.92.0 — Sensitive Field And Blob Encryption Profiles
 
 Status: planned.
 
-Prerequisites: v0.91.0
+Prerequisites: v0.91.0, v0.91.1
 
 Goal: Apply envelope encryption and crypto-erasure to declared sensitive values without hiding query, backup, or availability limitations.
 
@@ -2619,11 +2870,33 @@ Exit criteria:
 - A damaged component invalidates the backup manifest before restore begins.
 - `v0.114.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.114.1 — Backup and archive protection
+
+Status: planned.
+
+Prerequisites: v0.114.0, v0.91.1, v0.92.0
+
+Goal: Preserve confidentiality and origin across long retention periods.
+
+Deliverables:
+
+- Bind archive versions, encryption and key protection metadata to a post-quantum-signed manifest. Separate offline recovery authority from the archive and specify treatment of exported copies.
+
+Verification:
+
+- Create a real encrypted archive, verify it offline and refuse missing keys, mismatched protection metadata and unsigned manifests before promotion.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A new protected backup has no classical-only public-key dependency for recovery confidentiality or manifest integrity.
+- `v0.114.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.115.0 — Isolated Restore Verification
 
 Status: planned.
 
-Prerequisites: v0.114.0
+Prerequisites: v0.114.0, v0.114.1
 
 Goal: Prove complete backups restore in a clean isolated environment before any promotion.
 
@@ -2641,11 +2914,33 @@ Exit criteria:
 - Backup success is never equated with recoverability; every supported backup profile has a clean-room restore acceptance result.
 - `v0.115.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.115.1 — Legacy data and restore migration
+
+Status: planned.
+
+Prerequisites: v0.115.0, v0.114.1
+
+Goal: Move protected data and recover historical backups without reviving retired policy.
+
+Deliverables:
+
+- Rehearse resumable key rewrapping or re-encryption as required, retain immutable originals under retention policy, and track copies that cannot be remediated.
+
+Verification:
+
+- Interrupt migration, restore a legacy fixture into isolation, reconcile records and re-export under the new profile. Test lost keys, erasure and rollback.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Recovery cannot resume obsolete writes or recreate revoked trust. Remaining historical exposure is visible, not marked repaired.
+- `v0.115.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.116.0 — Release Artifact Manifest And Portable Archives
 
 Status: planned.
 
-Prerequisites: v0.115.0, v0.94.0
+Prerequisites: v0.115.0, v0.94.0, v0.115.1
 
 Goal: Define one no-crates.io artifact set and portable archive format before platform-specific packaging.
 
@@ -2663,11 +2958,33 @@ Exit criteria:
 - A clean installation verifies every required file against the signed artifact inventory.
 - `v0.116.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.116.1 — Release trust bootstrap
+
+Status: planned.
+
+Prerequisites: v0.116.0, v0.45.5
+
+Goal: Give the first installer an independently verifiable trust anchor.
+
+Deliverables:
+
+- Define pinned post-quantum release roots, authenticated out-of-band distribution, separated signing roles, freshness policy, revocation and an offline trust bundle. Bind required algorithms to local policy.
+
+Verification:
+
+- Start with an independently obtained root, then test an untrusted replacement, missing required signature, stale bundle and mismatched platform identity.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A package cannot authorise its own root. Existing OS signatures remain separate requirements.
+- `v0.116.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.117.0 — Hermetic Reproducible Build And Signing Pipeline
 
 Status: planned.
 
-Prerequisites: v0.116.0
+Prerequisites: v0.116.0, v0.116.1
 
 Goal: Make release artifacts reproducible, provenance-bound, verifiable offline, and revocable.
 
@@ -2685,13 +3002,35 @@ Exit criteria:
 - Every production artifact can be traced to exact source and inputs, verified without network access, and revoked without crates.io.
 - `v0.117.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.117.1 — Offline release verification and root renewal
+
+Status: planned.
+
+Prerequisites: v0.117.0, v0.116.1
+
+Goal: Protect the delivered binaries, update path and evidence chain.
+
+Deliverables:
+
+- Require ML-DSA verification of release metadata binding binaries, installers, SBOM, provenance and update manifests. Define staged trust-root rotation, emergency recovery and minimum versions.
+
+Verification:
+
+- Verify the real output of two clean builders offline, perform root rollover and try a stale mirror, altered digest and missing post-quantum signature.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A fresh client and an upgrading client both reject classical-only replacements and retain a tested recovery path.
+- `v0.117.1 implementation stop reached. Run pentest for this exact commit.`
+
 ## Secure single server
 
 ### v0.118.0 — Server TLS provider review
 
 Status: planned.
 
-Prerequisites: v0.117.0, v0.6.0, v0.34.0
+Prerequisites: v0.117.0, v0.6.0, v0.34.0, v0.117.1
 
 Goal: Select a TLS implementation before serving network traffic.
 
@@ -2709,11 +3048,33 @@ Exit criteria:
 - The decision identifies a reviewed provider for every enabled direct-serving profile. Missing coverage keeps the listener disabled.
 - `v0.118.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.118.1 — Hybrid TLS policy and interoperability admission
+
+Status: planned.
+
+Prerequisites: v0.118.0, v0.45.2
+
+Goal: Select a standard TLS 1.3 hybrid profile before accepting traffic.
+
+Deliverables:
+
+- Review RFC 10024 groups, current guidance and provider support. Specify allowed groups, client and server roles, separate peer authentication policy, ticket handling and policy epochs.
+
+Verification:
+
+- Inspect exact runtime capabilities with an independent TLS peer and record target-specific limitations, including unsupported clients.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A pinned interoperable group and peer identity policy exist for the reference installation. Merely advertising a group is insufficient.
+- `v0.118.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.119.0 — TLS And Certificate Lifecycle
 
 Status: planned.
 
-Prerequisites: v0.118.0
+Prerequisites: v0.118.0, v0.118.1
 
 Goal: Provide secure direct serving through an admitted TLS foundation and explicit certificate ownership.
 
@@ -2731,11 +3092,33 @@ Exit criteria:
 - Remote production serving never falls back to plaintext or an unreviewed TLS implementation.
 - `v0.119.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.119.1 — Negotiated protection enforcement
+
+Status: planned.
+
+Prerequisites: v0.119.0, v0.118.1
+
+Goal: Enforce the chosen floor on a real connection.
+
+Deliverables:
+
+- Expose negotiated group, peer authentication, provider identity and policy decision without secrets. Bind resumption to validated policy and require a fresh handshake when evidence is insufficient.
+
+Verification:
+
+- Exercise fresh connections, tickets issued before a policy change, unsupported peers and provider outages. Confirm restricted requests are not processed on disallowed connections.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Confidential traffic cannot silently retry with classical-only key establishment. Compatibility requires a distinct explicit policy.
+- `v0.119.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.120.0 — HTTP Request And Response Governance
 
 Status: planned.
 
-Prerequisites: v0.119.0
+Prerequisites: v0.119.0, v0.119.1
 
 Goal: Apply one bounded security policy to every public and administrative HTTP exchange.
 
@@ -2775,11 +3158,33 @@ Exit criteria:
 - Direct serving is supported only for exact tested protocol/platform profiles; proxy support remains separate.
 - `v0.121.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.121.1 — Direct transport interoperability
+
+Status: planned.
+
+Prerequisites: v0.121.0, v0.119.1
+
+Goal: Verify what reaches real clients and operators.
+
+Deliverables:
+
+- Publish a per-client and target matrix of negotiated protection, client compatibility limits, strict refusal and observable diagnostics.
+
+Verification:
+
+- Launch portable server artifacts and independent browser or managed client builds as applicable. Exercise fresh and resumed sessions, certificate rotation and an unsupported peer on each profile.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The evidence separates actual key establishment from authentication and identifies any compatibility-only path.
+- `v0.121.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.122.0 — Domain Ownership And Lifecycle
 
 Status: planned.
 
-Prerequisites: v0.121.0, v0.105.0
+Prerequisites: v0.121.0, v0.105.0, v0.121.1
 
 Goal: Bind public and administrative hosts only after explicit ownership verification and safe lifecycle transitions.
 
@@ -2801,7 +3206,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.121.0, v0.80.0
+Prerequisites: v0.121.0, v0.80.0, v0.121.1
 
 Goal: Separate stable identity from authentication methods.
 
@@ -3661,7 +4066,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.161.0, v0.46.0
+Prerequisites: v0.161.0, v0.46.0, v0.117.1
 
 Goal: Define ecosystem packages before executable loading.
 
@@ -3701,11 +4106,33 @@ Exit criteria:
 - An altered or revoked package cannot reach activation.
 - `v0.163.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.163.1 — Post-quantum package verification
+
+Status: planned.
+
+Prerequisites: v0.163.0, v0.117.1
+
+Goal: Extend the trust policy to independent publishers.
+
+Deliverables:
+
+- Verify required post-quantum signatures, publisher grants, package identity, version and content digests for themes and plugins. Reuse the verifier for kits, language packs, model bundles and agent recipes.
+
+Verification:
+
+- Install independently signed fixtures online and offline. Reject a changed payload, removed signature, wrong publisher, revoked key and replayed version.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An unauthorised package cannot reach preview execution, activation or model loading. Re-signing an import cannot manufacture upstream provenance.
+- `v0.163.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.164.0 — Theme Packaging and Lifecycle
 
 Status: planned.
 
-Prerequisites: v0.161.0, v0.163.0
+Prerequisites: v0.161.0, v0.163.0, v0.163.1
 
 Goal: Install and switch declarative themes safely.
 
@@ -4234,6 +4661,28 @@ Exit criteria:
 - Webhook failure never changes the committed source fact and every retry remains idempotently identifiable.
 - `v0.187.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.187.1 — Outbound transport policy
+
+Status: planned.
+
+Prerequisites: v0.187.0, v0.121.1
+
+Goal: Prevent integrations from bypassing the transport floor.
+
+Deliverables:
+
+- Centralise host policy for outbound TLS, service identity, proxy delegation, pooling, reconnect and explicit unsupported endpoints. Require fresh evidence per destination.
+
+Verification:
+
+- Exercise a webhook with live qualified and incompatible endpoints, changed routes, replacement connections and an expired exemption.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Each request has a recorded protection class before sensitive data leaves the process. A vendor capability statement cannot replace observed evidence.
+- `v0.187.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.188.0 — Contacts And Organisations
 
 Status: planned.
@@ -4260,7 +4709,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.188.0, v0.110.0, v0.187.0
+Prerequisites: v0.188.0, v0.110.0, v0.187.0, v0.187.1
 
 Goal: Send application mail through bounded provider contracts.
 
@@ -4564,11 +5013,33 @@ Exit criteria:
 - No supported surface or adapter has a private authorization path or can ignore a typed obligation.
 - `v0.202.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.202.1 — Identity dependency qualification
+
+Status: planned.
+
+Prerequisites: v0.202.0, v0.187.1
+
+Goal: Make externally controlled credential limitations visible.
+
+Deliverables:
+
+- Map WebAuthn, federation, tokens, service credentials, mail and recovery flows to signing and transport dependencies. Define allowed assurance per flow and an accessible recovery path.
+
+Verification:
+
+- Run real sign-in, recovery, token renewal and revocation scenarios with incompatible and mixed-capability identities.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A classical-only identity path never satisfies a post-quantum authentication requirement, even over hybrid transport.
+- `v0.202.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.203.0 — Account Lifecycle Acceptance Matrix
 
 Status: planned.
 
-Prerequisites: v0.202.0, v0.192.0, v0.142.0, v0.128.0
+Prerequisites: v0.202.0, v0.192.0, v0.142.0, v0.128.0, v0.202.1
 
 Goal: Prove that real users and administrators can complete the full account lifecycle securely on every supported database.
 
@@ -4681,7 +5152,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.203.0, v0.6.0, v0.207.0
+Prerequisites: v0.203.0, v0.6.0, v0.207.0, v0.187.1
 
 Goal: Admit a mature PostgreSQL client behind a first-party production database boundary.
 
@@ -4857,7 +5328,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.215.0, v0.211.0, v0.212.0, v0.213.0, v0.214.0
+Prerequisites: v0.215.0, v0.211.0, v0.212.0, v0.213.0, v0.214.0, v0.187.1
 
 Goal: Qualify pooling, health, backup, recovery, and performance for the production reference.
 
@@ -4867,6 +5338,7 @@ Deliverables:
 
 Verification:
 
+- Observe PostgreSQL negotiated protection on connect, pool reuse, replica switch and failover. Reject incompatible endpoints under the required profile.
 - Live supported versions/topologies cover pool exhaustion, credential/TLS rotation, failover, PITR, slow queries, cancellation, maintenance, restart, capacity, and recovery without semantic drift.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -4901,7 +5373,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.217.0, v0.117.0
+Prerequisites: v0.217.0, v0.117.0, v0.117.1
 
 Goal: Qualify native and portable Linux deployment without assuming a container runtime.
 
@@ -5073,11 +5545,33 @@ Exit criteria:
 - Only trusted peers can influence origin derivation and direct requests ignore untrusted forwarding data.
 - `v0.225.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.225.1 — Two-leg proxy verification
+
+Status: planned.
+
+Prerequisites: v0.225.0, v0.121.1
+
+Goal: Qualify ingress and upstream protection independently.
+
+Deliverables:
+
+- Require an authenticated edge configuration and separate evidence for client-to-edge and edge-to-origin, or documented local IPC. Distinguish TLS passthrough from termination.
+
+Verification:
+
+- Run real proxy journeys with a single incompatible leg, untrusted forwarded metadata, certificate rotation and direct-origin access attempts.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Neither leg inherits the other’s protection. Missing edge evidence cannot produce an end-to-end claim.
+- `v0.225.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.226.0 — Optional Fluxheim Deployment Profile
 
 Status: planned.
 
-Prerequisites: v0.225.0
+Prerequisites: v0.225.0, v0.225.1
 
 Goal: Qualify Aetherheim behind Fluxheim as an optional web-server, reverse-proxy, and load-balancer topology.
 
@@ -5087,6 +5581,7 @@ Deliverables:
 
 Verification:
 
+- Exercise both Fluxheim legs, passthrough where offered, rotation and incompatible upstreams. Verify actual protection independently of forwarding headers.
 - Live direct and Fluxheim-proxied conformance covers headers, bodies, streaming/upgrades where supported, retries, health transitions, node drain/recovery, stale membership, complete upstream loss, TLS identity, limits, and audit correlation.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -5431,7 +5926,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.241.0
+Prerequisites: v0.241.0, v0.187.1
 
 Goal: Expose network, mail, and secret use as named least-authority operations rather than raw sockets or values.
 
@@ -5497,7 +5992,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.163.0, v0.243.0
+Prerequisites: v0.163.0, v0.243.0, v0.163.1
 
 Goal: Discover and update ecosystem packages without turning a registry or network into installation authority.
 
@@ -5507,6 +6002,7 @@ Deliverables:
 
 Verification:
 
+- Verify post-quantum registry metadata, expiry and publisher signatures during online updates and disconnected recovery.
 - Registry/mirror substitution, stale/freeze/rollback metadata, revoked key/package, publisher takeover, partial download, lock drift, offline expiry/rotation, compromise response, and prior-version recovery tests pass.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -5653,7 +6149,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.228.0, v0.78.0
+Prerequisites: v0.228.0, v0.78.0, v0.187.1
 
 Goal: Admit a mature client behind a separate Aetherheim-owned MariaDB boundary.
 
@@ -5829,7 +6325,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.259.0
+Prerequisites: v0.259.0, v0.187.1
 
 Goal: Establish the exact supported MariaDB version/topology envelope.
 
@@ -5839,6 +6335,7 @@ Deliverables:
 
 Verification:
 
+- Capture MariaDB session, reconnect and replica protection. Deny a weaker replacement connection under the required profile.
 - Every declared live profile passes APSP differential, account/content/job/audit, failover, backup/restore, migration, resource, and performance scenarios; unavailable profiles remain unsupported.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -5851,7 +6348,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.228.0, v0.78.0
+Prerequisites: v0.228.0, v0.78.0, v0.187.1
 
 Goal: Admit a mature client behind a bounded first-party document-provider boundary.
 
@@ -6027,7 +6524,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.268.0
+Prerequisites: v0.268.0, v0.187.1
 
 Goal: Establish the exact supported MongoDB version/topology envelope.
 
@@ -6037,6 +6534,7 @@ Deliverables:
 
 Verification:
 
+- Verify each discovered MongoDB member and pooled connection under the declared policy, including after election.
 - Live topology changes, elections, partitions, stale reads, write concern failure, backup/restore, migration, APSP differential, capacity, and full journey suites pass for every claimed cell.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -6049,7 +6547,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.228.0, v0.78.0
+Prerequisites: v0.228.0, v0.78.0, v0.187.1
 
 Goal: Establish a bounded SurrealDB provider boundary without coupling domain contracts to provider-specific record or graph semantics.
 
@@ -6203,7 +6701,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.276.0
+Prerequisites: v0.276.0, v0.187.1
 
 Goal: Establish an exact experimental support envelope before any stable SurrealDB claim.
 
@@ -6213,6 +6711,7 @@ Deliverables:
 
 Verification:
 
+- Verify the actual SurrealDB transport on first connection, reconnect and endpoint changes. Record local-only cases separately.
 - Every declared live profile passes differential, account/content/job/audit, migration, backup/restore, topology, resource, and failure suites; instability or semantic drift removes the cell rather than weakening APSP.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -6243,6 +6742,28 @@ Exit criteria:
 
 - No database or topology appears in the supported matrix without current live acceptance evidence.
 - `v0.278.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.278.1 — Database transport evidence reconciliation
+
+Status: planned.
+
+Prerequisites: v0.278.0, v0.187.1
+
+Goal: Keep the advertised database matrix honest.
+
+Deliverables:
+
+- Collect provider-specific live results for PostgreSQL, MariaDB, MongoDB and SurrealDB including pools, reconnect, replicas and migration paths. Mark embedded SQLite transport as not applicable with local storage evidence.
+
+Verification:
+
+- Compare per-driver handshake observations and scope against each advertised topology. Remove one required result and verify the corresponding claim fails.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Every remote database link has its own verified floor or is explicitly unavailable for that profile. No adapter work is deferred to this stop.
+- `v0.278.1 implementation stop reached. Run pentest for this exact commit.`
 
 ### v0.279.0 — Fenced Live Provider Migration
 
@@ -6338,7 +6859,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.282.0
+Prerequisites: v0.282.0, v0.187.1
 
 Goal: Qualify exact Valkey versions and topologies under real failure.
 
@@ -6348,6 +6869,7 @@ Deliverables:
 
 Verification:
 
+- Verify Valkey endpoint and failover protection. Bypass only reconstructible cache classes and never reconnect with weaker security.
 - Live disconnect, partition, failover, eviction, poison, latency spike, memory pressure, restart, credential rotation, cross-tenant load, and authoritative reconstruction tests pass for every claimed cell.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -6472,7 +6994,7 @@ Exit criteria:
 
 Status: blocked pending a reviewed zeroize-free OpenBao graph.
 
-Prerequisites: v0.288.0
+Prerequisites: v0.288.0, v0.187.1
 
 Goal: Qualify the admitted OpenBao path against exact real server profiles.
 
@@ -6482,6 +7004,7 @@ Deliverables:
 
 Verification:
 
+- If admitted, verify OpenBao bootstrap and renewal transport before sending any credential. Test a changed or unqualified endpoint.
 - Live wrong identity, auth denial/expiry, KV version conflict, lease renewal/revocation, rotation, clock skew, seal/outage/restart, partial bootstrap, clean-child environment, and secret/redaction scenarios pass.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -6540,7 +7063,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.291.0
+Prerequisites: v0.291.0, v0.187.1
 
 Goal: Qualify exact shared-object providers and topologies under real failure.
 
@@ -6550,6 +7073,7 @@ Deliverables:
 
 Verification:
 
+- Verify each object storage upload and recovery destination, signed request scope, redirects and failover against the required transport policy.
 - Live substitution, concurrent create, multipart crash/cleanup, stale listing, read-after-write, corruption, retention/hold, throttling, outage, restart, credential rotation, backup, restore, and cross-node access pass for every claimed cell.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -6580,11 +7104,33 @@ Exit criteria:
 - A node with stale identity or missing authority withdraws readiness before accepting mutations.
 - `v0.293.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.293.1 — Cluster and service identity rollover
+
+Status: planned.
+
+Prerequisites: v0.293.0, v0.278.1, v0.121.1
+
+Goal: Keep the protection floor during membership and key changes.
+
+Deliverables:
+
+- Bind peer identity, ready state, negotiated protection and trust epoch. Require separate evidence for shared storage and enabled service connections.
+
+Verification:
+
+- Rotate node credentials under load, join a stale node, fail over a database, reconnect shared storage and restart after a trust policy change.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A node with outdated trust cannot serve, receive secrets or resume privileged jobs until it requalifies.
+- `v0.293.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.294.0 — Fenced Cluster Work And Failure Recovery
 
 Status: planned.
 
-Prerequisites: v0.293.0
+Prerequisites: v0.293.0, v0.293.1
 
 Goal: Share durable jobs, singleton duties, sessions, and invalidations safely across active application nodes.
 
@@ -7362,7 +7908,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.328.0, v0.327.0, v0.110.0
+Prerequisites: v0.328.0, v0.327.0, v0.110.0, v0.187.1
 
 Goal: Initiate and capture hosted or tokenized payments without processing card data.
 
@@ -7372,6 +7918,7 @@ Deliverables:
 
 Verification:
 
+- Record separate provider transport and callback authentication evidence. Never infer payment-provider post-quantum support from the CMS listener.
 - No PAN/CVV entry/storage/log path; token/order/amount substitution, duplicate attempt/capture, timeout ambiguity, provider outage, stale credentials, cancellation, reconciliation lookup, and balanced journal tests pass.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -7623,6 +8170,28 @@ Exit criteria:
 
 - Every 1.0 requirement maps to exactly one owning pre-1.0 milestone and at least one launchable or explicitly manual evidence item.
 - `v0.340.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.340.1 — Durable audit evidence renewal
+
+Status: planned.
+
+Prerequisites: v0.340.0, v0.117.1, v0.115.1
+
+Goal: Keep historical evidence interpretable across algorithm changes.
+
+Deliverables:
+
+- Add post-quantum-signed checkpoints, provenance for prior verification, custodians, renewal deadlines and offline bundles. Keep sensitive data and keys outside proofs.
+
+Verification:
+
+- Renew an audit checkpoint before retirement, verify the chain offline after rotation and mark missing historical evidence as unverified.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Renewal preserves the original claim and date. Later signatures cannot retroactively attest an unauthenticated past.
+- `v0.340.1 implementation stop reached. Run pentest for this exact commit.`
 
 ### v0.341.0 — Privacy Operations Pack
 
@@ -8026,7 +8595,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.163.0, v0.358.0, v0.341.0
+Prerequisites: v0.163.0, v0.358.0, v0.341.0, v0.163.1
 
 Goal: Define a portable recipe for a site without executable setup steps.
 
@@ -8160,7 +8729,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.94.0, v0.117.0, v0.227.0, v0.228.0
+Prerequisites: v0.94.0, v0.117.0, v0.227.0, v0.228.0, v0.117.1
 
 Goal: Offer a safe update path for installer-managed sites.
 
@@ -8428,7 +8997,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.369.0, v0.370.0, v0.363.0
+Prerequisites: v0.369.0, v0.370.0, v0.363.0, v0.163.1
 
 Goal: Ship useful interface translations and support community contributions.
 
@@ -8518,7 +9087,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.380.0, v0.163.0
+Prerequisites: v0.380.0, v0.163.0, v0.163.1
 
 Goal: Let independent authors supply useful workflows without embedding model code.
 
@@ -8540,7 +9109,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.380.0, v0.170.0, v0.163.0
+Prerequisites: v0.380.0, v0.170.0, v0.163.0, v0.163.1
 
 Goal: Import owner-supplied weights as untrusted data.
 
@@ -8550,6 +9119,7 @@ Deliverables:
 
 Verification:
 
+- Require post-quantum verification of admitted bundle identity before any model parser opens a file. Distinguish operator import from publisher provenance.
 - Import a signed test bundle offline, interrupt and resume, then reject tampering, traversal, unexpected files and resource overclaims.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -8989,7 +9559,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.401.0, v0.390.0, v0.392.0, v0.395.0
+Prerequisites: v0.401.0, v0.390.0, v0.392.0, v0.395.0, v0.187.1
 
 Goal: Send only a previously approved task to one verified destination.
 
@@ -8999,6 +9569,7 @@ Deliverables:
 
 Verification:
 
+- Verify the actual provider channel before transferring site data. Block weaker redirection, new destinations and classical-only retries.
 - Inspect request bodies and diagnostics, simulate destination changes, timeout after billing, excessive output and expired credentials.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -9592,11 +10163,99 @@ Exit criteria:
 - Every supported upgrade fixture completes or returns to the declared recovery point.
 - `v0.428.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.428.1 — Strict peer authentication admission
+
+Status: planned.
+
+Prerequisites: v0.428.0, v0.118.1, v0.45.5
+
+Goal: Review a final interoperable peer authentication standard independently of key exchange.
+
+Deliverables:
+
+- Recheck the current protocol status, provider feature set, certificate or credential encoding, trust anchors, peer implementations and independent verification tools. Require explicit provider approval.
+
+Verification:
+
+- Reproduce the candidate inventory and test published compatibility fixtures. Reject draft-only support, incomplete chain coverage and unreviewed dependencies.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The reference profile has a deployable approved standard and a compatible peer. No eligible option means a visible 1.0 blocker.
+- `v0.428.1 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.428.2 — Post-quantum peer authentication adapter
+
+Status: planned.
+
+Prerequisites: v0.428.1, v0.119.1, v0.45.5
+
+Goal: Apply the admitted authentication profile to controlled peers.
+
+Deliverables:
+
+- Integrate the admitted provider profile for post-quantum peer authentication, including trust anchors, certificate or credential chain, renewal and revocation. Keep ordinary Web PKI claims separate.
+
+Verification:
+
+- Run provider integration fixtures for wrong names, expired credentials, classical-only authentication and revoked trust roots.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The adapter reports the verified peer chain and key establishment independently. Neither result can substitute for the other.
+- `v0.428.2 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.428.3 — Strict peer interoperability
+
+Status: planned.
+
+Prerequisites: v0.428.2, v0.121.1
+
+Goal: Prove the strict profile with an independent implementation.
+
+Deliverables:
+
+- Supply a reproducible controlled deployment with real managed peers, trust anchors, credential renewal, refusal diagnostics and redacted connection evidence.
+
+Verification:
+
+- Launch both implementations, rotate identities under load and repeat with a classical-only issuer, unknown root and peer that offers only conventional authentication.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- At least one controlled reference path proves both hybrid key establishment and post-quantum authentication. Missing interoperable support blocks 1.0.
+- `v0.428.3 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.428.4 — Cryptographic migration and retirement drill
+
+Status: planned.
+
+Prerequisites: v0.428.3, v0.340.1, v0.293.1, v0.225.1, v0.202.1, v0.163.1
+
+Goal: Rehearse changing providers and trust policy without losing a site.
+
+Deliverables:
+
+- Publish an operator inventory report, staged rollout, expiry controls, rollback floors, offline root recovery and a retirement checklist per profile.
+
+Verification:
+
+- Upgrade a real populated site and cluster, rotate trust, restore a historical archive, validate a previous release and reconnect clients and integrations with older capabilities.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No expired exception survives migration. Old data remains recoverable only under explicit policy and new operations never revert to retired protection.
+- `v0.428.4 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.429.0 — Long-Run Endurance And Resource Qualification
 
 Status: planned.
 
-Prerequisites: v0.428.0
+Prerequisites: v0.428.0, v0.428.4
 
 Goal: Find leaks, drift, starvation, and recovery defects independently from migration correctness.
 
@@ -9614,11 +10273,33 @@ Exit criteria:
 - Every production profile has a reproducible long-run workload and no unexplained unbounded resource growth or starvation.
 - `v0.429.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.429.1 — Post-quantum resource and interoperability matrix
+
+Status: planned.
+
+Prerequisites: v0.429.0, v0.428.4
+
+Goal: Measure the operational cost of the new protection on real targets.
+
+Deliverables:
+
+- Pin peer versions and predeclare CPU, memory, packet size, latency, throughput, storage, verification and recovery budgets by platform and topology.
+
+Verification:
+
+- Measure full and resumed sessions, proxy and direct traffic, larger chains, package verification, node changes and concurrent restore under realistic resource ceilings.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Every required path meets its budget on the stated hardware. Resource pressure cannot select a weaker algorithm.
+- `v0.429.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.430.0 — Final supported installation journeys
 
 Status: planned.
 
-Prerequisites: v0.428.0, v0.429.0, v0.227.0, v0.228.0, v0.251.0, v0.339.0, v0.342.0, v0.202.0, v0.378.0, v0.423.0, v0.426.0
+Prerequisites: v0.428.0, v0.429.0, v0.227.0, v0.228.0, v0.251.0, v0.339.0, v0.342.0, v0.202.0, v0.378.0, v0.423.0, v0.426.0, v0.429.1
 
 Goal: Prove each published installation works after all feature changes.
 
@@ -9680,11 +10361,33 @@ Exit criteria:
 - Security review is not hidden inside compatibility freeze, and any semantic fix repeats affected freeze and campaign evidence.
 - `v0.432.0 implementation stop reached. Run pentest for this exact commit.`
 
+### v0.432.1 — Independent post-quantum release review
+
+Status: planned.
+
+Prerequisites: v0.432.0, v0.429.1, v0.430.0, v0.15.1
+
+Goal: Make measured readiness a production blocker.
+
+Deliverables:
+
+- Produce a signed candidate inventory, live cross-provider evidence, security review of implementation and deployment, disclosed external gaps, support matrix and incident drill report.
+
+Verification:
+
+- Have an independent reviewer reproduce mandatory profiles and migration evidence. Remove one live result, expire one exception and substitute a compatibility-only result in test fixtures.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The signed decision covers the exact artifacts. Missing, stale, unsupported or weaker evidence blocks qualification and must be retested after changes.
+- `v0.432.1 implementation stop reached. Run pentest for this exact commit.`
+
 ### v0.433.0 — Non-Skippable Release Qualification Matrix
 
 Status: planned.
 
-Prerequisites: v0.432.0
+Prerequisites: v0.432.0, v0.432.1
 
 Goal: Turn all 1.0 support claims into required release-CI and clean-environment evidence.
 
@@ -9694,6 +10397,7 @@ Deliverables:
 
 Verification:
 
+- Run the mandatory post-quantum matrix on the exact candidate. A missing strict peer, untested recovery path or absent independent review blocks release.
 - Remove each target, browser, service, credential, tool, artifact, and evidence object in turn and prove release qualification fails rather than skips, substitutes a mock, or marks the claim experimental after the fact.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -9706,7 +10410,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.433.0
+Prerequisites: v0.433.0, v0.432.1
 
 Goal: Stop feature work and prepare exact release candidates.
 
@@ -9730,7 +10434,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.434.0
+Prerequisites: v0.434.0, v0.432.1
 
 Goal: expose the feature-complete baseline to production-shaped external testing without adding new subsystems.
 
@@ -9740,6 +10444,7 @@ Deliverables:
 
 Verification:
 
+- Repeat the mandatory post-quantum matrix and refresh the signed review for each release candidate, even if only metadata changed.
 - Repeat the complete database, optional cache/OpenBao/cluster/Fluxheim, platform, browser, migration, backup/restore, security, performance, and long-run matrix.
 - Run the inherited gate and independent external pentest.
 
@@ -9752,7 +10457,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v1.0.0-rc.1
+Prerequisites: v1.0.0-rc.1, v0.432.1
 
 Goal: validate real installations, imports, themes, extensions, and operations after RC1 corrections.
 
@@ -9762,6 +10467,7 @@ Deliverables:
 
 Verification:
 
+- Repeat the post-quantum matrix with upgraded clients, restored sites and independent package publishers.
 - Repeat every inherited gate plus upgrade/rollback from RC1 and every supported pre-1.0 fixture.
 
 Exit criteria:
@@ -9773,7 +10479,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v1.0.0-rc.2
+Prerequisites: v1.0.0-rc.2, v0.432.1
 
 Goal: freeze and independently reproduce final artifacts.
 
@@ -9783,6 +10489,7 @@ Deliverables:
 
 Verification:
 
+- Verify post-quantum release roots, signatures and protection evidence for both independently built artifact sets.
 - Two independent clean builders reproduce the declared artifact set; full security and restore gates repeat.
 
 Exit criteria:
@@ -9794,7 +10501,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v1.0.0-rc.3
+Prerequisites: v1.0.0-rc.3, v0.432.1
 
 Goal: Release the stable version after verifying the RC3 delta.
 
@@ -9804,6 +10511,7 @@ Deliverables:
 
 Verification:
 
+- Requalify the post-quantum matrix and independent decision on the stable artifacts. Neither compatibility exceptions nor a batched pentest can waive this gate.
 - Account for every change since RC3, including version metadata. Rebuild, repeat the full matrix and independent review for the exact stable artifacts. Verify digests, signatures, SBOM, provenance and pentest evidence before requesting tag approval.
 
 Exit criteria:
@@ -9937,7 +10645,7 @@ Exit criteria:
 
 Status: planned after 1.0.
 
-Prerequisites: v1.3.0, v1.5.0
+Prerequisites: v1.3.0, v1.5.0, v0.121.1
 
 Goal: Connect a device to an intended Aetherheim deployment without server or tenant confusion.
 
@@ -9947,6 +10655,7 @@ Deliverables:
 
 Verification:
 
+- Verify actual key establishment and server authentication on each supported device and proxy path, with explicit policy refusal for unsupported clients.
 - Real clients reject HTTP downgrade, wrong origin, hostile QR/deep links, redirect escape, lookalike identity, stale discovery, incompatible server versions, and silent server-identity replacement while valid direct and Fluxheim-fronted servers connect.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -10179,7 +10888,7 @@ Exit criteria:
 
 Status: planned after 1.0.
 
-Prerequisites: v1.14.0, v1.3.0
+Prerequisites: v1.14.0, v1.3.0, v0.117.1
 
 Goal: Qualify authentic Android packages and safe lifecycle transitions.
 
@@ -10189,6 +10898,7 @@ Deliverables:
 
 Verification:
 
+- Verify post-quantum release evidence independently of Android platform signing. Record distribution-channel limits.
 - Clean installs, valid/invalid upgrades, downgrade refusal, signing mismatch, stale/revoked package, key rotation, interrupted migration, store outage, managed-device policy, sideload where claimed, uninstall/reinstall, and server compatibility windows pass using release-identical artifacts.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -10201,7 +10911,7 @@ Exit criteria:
 
 Status: planned after 1.0.
 
-Prerequisites: v1.14.0, v1.5.0
+Prerequisites: v1.14.0, v1.5.0, v0.117.1
 
 Goal: Qualify authentic iOS packages and safe lifecycle transitions.
 
@@ -10211,6 +10921,7 @@ Deliverables:
 
 Verification:
 
+- Verify post-quantum release evidence independently of Apple platform signing. Record distribution-channel limits.
 - Clean installs, valid/invalid upgrades, downgrade/data refusal, entitlement/signing mismatch, stale/revoked package, certificate/key rotation, interrupted migration, store outage, managed-device policy, uninstall/reinstall, and server compatibility windows pass using release-identical archives.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
@@ -10360,7 +11071,7 @@ Exit criteria:
 
 Status: blocked by post-1.0 entry conditions.
 
-Prerequisites: v1.100.0
+Prerequisites: v1.100.0, v0.428.2
 
 Goal: Connect to an intended compatible Skrifheim deployment without writes.
 
@@ -10370,6 +11081,7 @@ Deliverables:
 
 Verification:
 
+- Check the negotiated protection and endpoint trust for every supported Skrifheim mode. A witness receipt does not establish channel security.
 - Wrong identity/version, downgrade, timeout, and unavailable endpoint fail closed.
 - Repeat Standard, Witness, and Authoritative conformance as applicable, plus the inherited human-controlled pentest gate.
 

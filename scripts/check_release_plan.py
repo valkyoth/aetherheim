@@ -13,21 +13,50 @@ HEADING = re.compile(r"^### v(\S+) — (.+)$", re.MULTILINE)
 REQUIRED = ("Status:", "Prerequisites:", "Goal:", "Deliverables:", "Verification:", "Exit criteria:")
 
 
-def validate(text: str) -> list[str]:
+PQC_GATES = frozenset("""
+0.1.1 0.1.2 0.6.1 0.15.1 0.44.1 0.45.1 0.45.2 0.45.3 0.45.4 0.45.5
+0.91.1 0.114.1 0.115.1 0.116.1 0.117.1 0.118.1 0.119.1 0.121.1
+0.163.1 0.187.1 0.202.1 0.225.1 0.278.1 0.293.1 0.340.1
+0.428.1 0.428.2 0.428.3 0.428.4 0.429.1 0.432.1
+""".split())
+
+
+def validate_pqc(graph: dict[str, set[str]]) -> list[str]:
+    """Check roadmap reachability only. Live cryptographic evidence is separate."""
+    errors = []
+    review = "0.432.1"
+    targets = {review: PQC_GATES - {review}, "0.433.0": {review}, "1.0.0": {review}}
+    for version in graph:
+        if version.startswith("1.0.0-rc."):
+            targets[version] = {review}
+    for target, required in targets.items():
+        pending = [target]
+        seen = set()
+        while pending:
+            current = pending.pop()
+            if current in graph and current not in seen:
+                seen.add(current)
+                pending.extend(graph[current])
+        for missing in sorted(required - seen):
+            errors.append(f"v{target}: missing mandatory PQC prerequisite v{missing}")
+    return errors
+
+
+def validate(text: str, *, production: bool = False) -> list[str]:
     errors: list[str] = []
     matches = list(HEADING.finditer(text))
     if not matches:
         return ["release plan contains no version milestones"]
     if len(matches) != len(re.findall(r"^### ", text, re.MULTILINE)):
         errors.append("malformed milestone heading")
-    seen: set[str] = set()
+    graph: dict[str, set[str]] = {}
     previous = None
     for index, match in enumerate(matches):
         version = match.group(1)
         if not RELEASE.fullmatch(version):
             errors.append(f"invalid version {version}")
             continue
-        if version in seen:
+        if version in graph:
             errors.append(f"v{version}: duplicate milestone")
         current = version_key(version)
         if previous is not None and current <= previous:
@@ -53,7 +82,7 @@ def validate(text: str) -> list[str]:
             if deps != ["none"]:
                 errors.append("first milestone must have no prerequisites")
         elif len(set(deps)) != len(deps) or any(
-            not dep.startswith("v") or dep[1:] not in seen for dep in deps
+            not dep.startswith("v") or dep[1:] not in graph for dep in deps
         ):
             errors.append(f"v{version}: duplicate, forward or unknown prerequisite")
         stop = f"- `v{version} implementation stop reached. Run pentest for this exact commit.`"
@@ -63,7 +92,9 @@ def validate(text: str) -> list[str]:
             content = values[label].removesuffix(stop).strip()
             if not re.search(r"^- (?!Run the inherited|The stated behavior)\S", content, re.M):
                 errors.append(f"v{version}: missing specific {label}")
-        seen.add(version)
+        graph[version] = {dep[1:] for dep in deps if dep.startswith("v")}
+    if production:
+        errors.extend(validate_pqc(graph))
     return errors
 
 
@@ -89,7 +120,7 @@ def main() -> int:
     plan = Path(__file__).resolve().parents[1] / "docs/RELEASE_PLAN.md"
     contents = plan.read_text(encoding="utf-8")
     guide = plan.with_name("VERSION_PLAN.md").read_text(encoding="utf-8")
-    errors = validate(contents) + validate_guide(contents, guide)
+    errors = validate(contents, production=True) + validate_guide(contents, guide)
     if errors:
         print("release plan violations:", file=sys.stderr)
         for error in errors:

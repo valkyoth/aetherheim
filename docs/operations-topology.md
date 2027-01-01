@@ -20,6 +20,18 @@ with optional providers disabled, then adds a separate case for each enabled
 provider and its failure behavior. An explicitly required service failing
 at runtime must never silently change the installation profile.
 
+## Protection by connection
+
+Apply the [post-quantum policy](POST_QUANTUM.md) independently of site
+size. Inventory each connection, including pooled sessions, replicas,
+load balancers, storage, cache and secret providers. Record key establishment
+and peer authentication separately. The proxy cannot assert a stronger
+upstream connection by forwarding a header. A node with an expired trust
+epoch cannot become ready or reclaim work. Test failover and restart
+without reverting to a weaker policy. A local SQLite deployment still
+requires protected backups, release verification and public TLS evidence
+when networked.
+
 ## Cache Offload And Valkey
 
 `aetherheim-cache` defines a provider-neutral, bounded ephemeral cache

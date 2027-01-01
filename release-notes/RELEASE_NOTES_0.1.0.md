@@ -54,6 +54,9 @@ the prior source and its matching toolchain and SBOM together.
 
 ## Security Notes
 
+- Adopted the [post-quantum policy](../docs/POST_QUANTUM.md). Roadmap checks
+  now require the 31 safety gates to lead to production qualification.
+  This is a planning check only. No product cryptography is implemented.
 - Release evidence now checks candidate inputs against Git history. The
   [release process](../docs/release-workflow.md) describes report-only changes.
 - GitHub gate portability was corrected after the initial CI run exposed an

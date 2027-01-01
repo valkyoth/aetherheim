@@ -4,6 +4,9 @@ All notable changes to Aetherheim are documented here.
 
 ## Unreleased
 
+- Made post-quantum readiness mandatory from the foundation through 1.0.
+  Added 31 roadmap safety gates and validation of their prerequisite paths.
+  No cryptographic implementation or provider was added.
 - Added 71 pre-1.0 planning milestones for no-code websites, built-in
   languages, third-party model and agent support, assisted authoring,
   translation and merchant feedback. Moved final qualification to

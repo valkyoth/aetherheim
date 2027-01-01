@@ -31,6 +31,23 @@ covers the human pentest decision, any explicitly authorised batch and tagging.
 | `0.430.0` | Repeat supported journeys on signed installations. |
 | `1.0.0` | Install the first production release for a qualified configuration. |
 
+## Mandatory post-quantum gates
+
+The [post-quantum policy](POST_QUANTUM.md) starts at `0.1.0`. These 31
+safety gates use the existing patch-number convention. The full sequence
+below includes them within the relevant groups. No CMS milestone moved.
+
+| Versions | Required outcome |
+| --- | --- |
+| `0.1.1–0.1.2`, `0.6.1`, `0.15.1` | Inventory, migration policy, provider feasibility and drift detection. |
+| `0.44.1`, `0.45.1–0.45.5` | Portable formats, ML-KEM and ML-DSA admission and interoperability. |
+| `0.91.1`, `0.114.1`, `0.115.1` | Key protection, signed backups, legacy migration and recovery. |
+| `0.116.1`, `0.117.1`, `0.163.1` | Trust bootstrap, offline release and package verification. |
+| `0.118.1`, `0.119.1`, `0.121.1` | Negotiated hybrid TLS and direct interoperability. |
+| `0.187.1`, `0.202.1`, `0.225.1` | Outbound policy, identity limitations and both proxy legs. |
+| `0.278.1`, `0.293.1`, `0.340.1` | Database evidence, cluster rollover and audit renewal. |
+| `0.428.1–0.428.4`, `0.429.1`, `0.432.1` | Strict authentication, migration, resource budgets and independent qualification before the RCs. |
+
 ## Full sequence
 
 | Milestone group | Planned versions |
@@ -40,7 +57,7 @@ covers the human pentest decision, any explicitly authorised batch and tagging.
 | [Portable contracts and security](RELEASE_PLAN.md#portable-contracts-and-security) | `0.38.0` – `0.78.0` |
 | [Durable SQLite site](RELEASE_PLAN.md#durable-sqlite-site) | `0.79.0` – `0.88.0` |
 | [Server security and publishing](RELEASE_PLAN.md#server-security-and-publishing) | `0.89.0` – `0.107.0` |
-| [Background work and recovery](RELEASE_PLAN.md#background-work-and-recovery) | `0.108.0` – `0.117.0` |
+| [Background work and recovery](RELEASE_PLAN.md#background-work-and-recovery) | `0.108.0` – `0.117.1` |
 | [Secure single server](RELEASE_PLAN.md#secure-single-server) | `0.118.0` – `0.145.0` |
 | [Editorial experience](RELEASE_PLAN.md#editorial-experience) | `0.146.0` – `0.182.0` |
 | [Public APIs and accounts](RELEASE_PLAN.md#public-apis-and-accounts) | `0.183.0` – `0.207.0` |

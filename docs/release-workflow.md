@@ -33,6 +33,15 @@ permanent record. Removing it after its contents and remediation status are
 captured in the permanent report is an explicitly authorised cleanup step.
 Known unresolved release-blocking findings always stop the workflow.
 
+## Post-quantum evidence
+
+Review the [post-quantum policy](POST_QUANTUM.md) and inventory delta
+from the foundation onward. Record non-applicability for absent surfaces.
+At v0.432.1 and for every RC and stable artifact set, require the independent
+decision and live evidence for the exact candidate. A report-only commit
+does not qualify changed artifacts. An authorised pentest batch changes
+pentest timing only. It never removes these release requirements.
+
 ## Candidate identity
 
 `Tested-Commit` records the commit supplied to the tester. The gate checks

@@ -21,6 +21,9 @@
 
 ## Product Controls Required Before Claims
 
+- mandatory [post-quantum qualification](POST_QUANTUM.md) from initial
+  inventory to independently tested transport, peer authentication, key
+  migration, release signatures and recovery before 1.0;
 - a requirement and scenario registry that rejects unowned or stale evidence,
 - typed validation and resource budgets at every untrusted boundary;
 - APSP portable storage semantics, a reference interpreter, differential

@@ -91,6 +91,16 @@ they do not define the domain.
   post-1.0 version band after both projects and their relevant contracts are
   stable.
 
+## Post-quantum readiness from the foundation
+
+The [mandatory migration policy](POST_QUANTUM.md) applies from v0.1.0.
+Inventory long-lived sensitive data and trust dependencies before choosing
+providers. Keep key establishment, authentication, signing and encrypted
+storage separate in the contracts and in support claims. Build in bounded
+variable sizes and algorithm migration before freezing any durable format.
+Review every data path, including external services, against the declared
+floor. No silent downgrade, custom cryptography or dependency-policy bypass.
+
 ## Non-Negotiable Engineering Rules
 
 - Pin and use the latest stable Rust; the foundation pin is `1.101.0`.
@@ -693,7 +703,8 @@ Use the [version guide](VERSION_PLAN.md) to find a stage and the
 [release plan](RELEASE_PLAN.md) for individual prerequisites and acceptance.
 Each milestone extends previous working journeys.
 
-1. Establish tooling, release evidence, dependency feasibility and live tests.
+1. Establish the cryptographic inventory and transition policy alongside
+   tooling, release evidence, dependency feasibility and live tests.
 2. Publish and recover a local SQLite page from the CLI and browser.
 3. Extend the same page into portable content, policy, storage and query
    contracts. Verify fixture migration and cross-platform preview behavior.
@@ -725,6 +736,10 @@ Each milestone extends previous working journeys.
 
 `1.0.0` is not a calendar event. It requires:
 
+- the [post-quantum release conditions](POST_QUANTUM.md) pass on the
+  actual artifacts, including hybrid transport, a strictly authenticated
+  reference deployment, post-quantum signatures, key migration, offline
+  recovery and independent review. Missing evidence blocks production;
 - an ordinary user can install, author, preview, publish, update, back up, and
   restore without specialist tools;
 - first-time owners complete the no-code and multilingual site studies,

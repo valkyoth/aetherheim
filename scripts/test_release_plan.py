@@ -7,6 +7,20 @@ import check_release_plan
 
 
 def main() -> int:
+    review = "0.432.1"
+    graph = {version: set() for version in check_release_plan.PQC_GATES}
+    graph[review] = set(graph) - {review}
+    graph["0.433.0"] = {review}
+    graph["1.0.0-rc.1"] = {"0.433.0"}
+    graph["1.0.0"] = {"1.0.0-rc.1"}
+    assert not check_release_plan.validate_pqc(graph)
+    for version in graph:
+        incomplete = graph.copy()
+        del incomplete[version]
+        assert check_release_plan.validate_pqc(incomplete), version
+    for target in (review, "0.433.0", "1.0.0-rc.1", "1.0.0"):
+        assert check_release_plan.validate_pqc({**graph, target: set()}), target
+
     valid = """### v0.1.0 — Foundation
 Status: planned.
 Prerequisites: none
@@ -20,6 +34,7 @@ Exit criteria:
 - `v0.1.0 implementation stop reached. Run pentest for this exact commit.`
 """
     assert check_release_plan.validate(valid) == []
+    assert check_release_plan.validate(valid, production=True)
     assert any("pentest stop" in error for error in check_release_plan.validate(valid.replace("Run pentest", "Skip pentest")))
     assert any("missing Goal:" in error for error in check_release_plan.validate(valid.replace("Goal:", "Aim:")))
     assert any("duplicate" in error for error in check_release_plan.validate(valid + valid))

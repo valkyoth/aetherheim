@@ -43,6 +43,7 @@ application.
 | `no_std` contracts | Active foundation | Bounds, identifiers, product modes, and proof labels |
 | External Rust crates | Minimal and reviewed | Added only after discussion, exact pinning, admission review, and boundary tests |
 | crates.io publishing | Disabled | Every package has `publish = false` |
+| [Post-quantum readiness](docs/POST_QUANTUM.md) | Mandatory before 1.0 | Planning and inventory start at the foundation. No current cryptographic protection claim. |
 | HTTP, storage, rendering, admin UI | Not implemented | Planned in small pre-1.0 milestones |
 | Themes and plugins | Not implemented | Contracts precede sandbox/runtime work |
 | No-code site building and multilingual publishing | Planned | Starter kits, visual design tools, dashboard languages and a built-in visitor language switcher |

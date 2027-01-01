@@ -166,6 +166,27 @@ barriers, fix and repeat with new participants. Do not retain private site
 data in test evidence. Repeat the relevant journeys on each supported live
 database and deployment profile and on signed release candidates.
 
+## Mandatory post-quantum acceptance
+
+The [protection policy](POST_QUANTUM.md) defines supported boundaries.
+Add these scenario families incrementally to the real acceptance runner.
+The names are planned test IDs. They are not foundation commands.
+
+| Family | Required live observation |
+| --- | --- |
+| PQ-INVENTORY | Reconcile the candidate inventory with actual binaries, dependencies, trust stores, destinations and configuration. Expired exceptions, unknown use and missing evidence fail. |
+| PQ-TRANSPORT | Launch independent peers, browser and server. Record negotiated group and peer authentication separately for fresh connections, resumption and rotation. Verify refusal before confidential data crosses a disallowed channel. |
+| PQ-STRICT | Prove a controlled path with post-quantum authentication and hybrid key establishment. Test rejection of classical-only authentication, unsupported chains and a weaker proxy leg. |
+| PQ-SERVICES | Repeat for every claimed network provider, including pools, reconnect, service discovery, failover and external integrations. Verify local-only exceptions and actual endpoint identities. |
+| PQ-SIGN | Install, verify and update independently signed packages online and offline. Test missing components, revoked roots, old versions, changed artifacts and emergency recovery. |
+| PQ-RESTORE | Interrupt migration of a populated site, restore legacy evidence in isolation, re-export, renew audit checkpoints and verify new policy after rollback. |
+| PQ-CAPACITY | Measure memory, bandwidth, limits, latency and availability with production-sized signatures, certificates and concurrent users on claimed hosts. Failure cannot weaken policy. |
+
+Bind results to the tested commit, exact artifact digests, provider build,
+policy version, platform, peer, topology and time. Retain redacted evidence
+and independent review. Remove a required live result in a negative fixture
+and prove qualification fails. Repeat on each RC and stable artifact set.
+
 ## Database Matrix
 
 The same provider-neutral journey suite runs against every supported database:

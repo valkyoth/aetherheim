@@ -47,6 +47,14 @@ The roadmap requires checksums, signatures through an explicit provider,
 component/platform SBOMs, provenance, clean builders, and offline verification.
 No release package is uploaded to crates.io.
 
+The [post-quantum policy](POST_QUANTUM.md) requires independent trust
+bootstrap, post-quantum signatures on release and update metadata, and
+offline verification of the bound artifact digests. Apply the same trust
+requirements to registries, extension packages, starter kits, language
+packs, agent recipes and model bundles. Record importer and original
+publisher identities separately. Platform signing remains independently
+required. Do not equate signed git history with release verification.
+
 Each Linux, Windows, macOS, BSD, OCI, and air-gapped server support claim has a
 separate packaged-artifact matrix. Compile-only evidence is insufficient for
 runtime support. Post-1.0 Android and iOS applications have independent source,

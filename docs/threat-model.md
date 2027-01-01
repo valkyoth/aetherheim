@@ -106,6 +106,25 @@ Status: foundation baseline; update for every release.
   commercial actions and duplicate recurring jobs. Use the
   [assistant plan](AI_ASSISTANTS.md) for role and task boundaries.
 
+## Post-quantum exposure from v0.1.0
+
+Apply the [mandatory transition policy](POST_QUANTUM.md) before selecting
+providers. The foundation has no product cryptography. Track future exposure
+in the following order and revisit it whenever data lifetime or trust changes.
+
+- Captured confidential traffic and copied archives may outlive their
+  original protection. Record retention, off-site copies, key custody,
+  migration feasibility and the limits of retrospective remediation.
+- A compromised or retired trust path can affect installers, updates,
+  extension bundles, agents, offline recovery and audit evidence for years.
+  Test independent trust bootstrap, renewal, revocation and loss of keys.
+- Different legs of a connection can have different protection. Cover
+  proxy termination, unsupported clients, external identities, stale
+  resume tickets, weaker failover endpoints and unsupported strict profiles.
+- Larger credentials and signatures change resource needs. Test bounded
+  parsing, memory pressure, interrupted updates, offline verification and
+  availability without silently reducing the required protection.
+
 ## Foundation review cases
 
 - Prevent evidence labels from granting authority or ordering workload
