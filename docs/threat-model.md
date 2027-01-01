@@ -85,11 +85,23 @@ Status: foundation baseline; update for every release.
   provenance, model/terms substitution, cost amplification, and unreviewed
   publication;
 - analytics fingerprinting, consent bypass, event spoof/replay, cardinality
-  exhaustion, raw-event over-retention, and cross-tenant identity linkage.
+  exhaustion, raw-event over-retention, and cross-tenant identity linkage,
 - native-client server-identity confusion, token/deep-link interception,
   cross-server account or cache crossover, offline-command replay, stale
   conflict overwrite, credential leakage, sensitive push payload, local-data
   remanence, hostile file handoff, and app-signing/update substitution.
+
+## Foundation review cases
+
+- Prevent evidence labels from granting authority or ordering workload
+  identity above human authentication. Compile-fail tests cover both.
+- Reject stale pentest candidate inputs, unknown commits, invalid dates and
+  overlapping reports. Git history confirms source identity only. Test scope
+  and approval remain human decisions.
+- Reject extra command arguments and omit untrusted values from CLI errors.
+- Preserve the first site when restoring a preview snapshot. Test an
+  interrupted restore and a destination that already contains user data
+  when development storage is introduced.
 
 ## Foundation Security Claims
 

@@ -6,19 +6,23 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
-/// Authentication assurance attached to an actor-bound command.
-#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+/// Local authentication evidence labels. Workload and user evidence
+/// require different policies. Standards mappings require separate review.
+///
+/// ```compile_fail
+/// use aetherheim_proof_core::AuthenticationAssurance::*;
+/// let stronger = Workload > MultiFactor;
+/// ```
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AuthenticationAssurance {
-    /// Unauthenticated public audience; never sufficient for canonical writes.
-    Aal0,
-    /// Single-factor authenticated session.
-    Aal1,
-    /// Multi-factor or user-verifying credential.
-    Aal2,
-    /// Hardware-backed or enterprise-managed strong credential.
-    Aal3,
-    /// Deployment-defined high-assurance identity and workload evidence.
-    Aal4,
+    /// Public audience without an authenticated principal.
+    Anonymous,
+    /// Evidence of a single factor.
+    SingleFactor,
+    /// Evidence of distinct authentication factors.
+    MultiFactor,
+    /// Evidence bound to a service identity.
+    Workload,
 }
 
 /// The truthful provenance claim associated with an operation.
@@ -46,7 +50,14 @@ pub enum Attribution {
     AiDerivedReviewed,
 }
 
-/// Why an evidence or policy decision did not allow an operation.
+/// A decision label for evidence only. Applying obligations belongs to the
+/// policy service. This label cannot grant access.
+///
+/// ```compile_fail
+/// use aetherheim_proof_core::Decision;
+/// let allowed = Decision::Redact.may_proceed();
+/// ```
+#[must_use]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Decision {
     /// The operation is allowed without additional constraints.
@@ -63,30 +74,18 @@ pub enum Decision {
     MoreEvidenceRequired,
 }
 
-impl Decision {
-    /// Reports whether an operation may proceed immediately.
-    #[must_use]
-    pub const fn may_proceed(self) -> bool {
-        matches!(self, Self::Allow | Self::ConstrainedAllow | Self::Redact)
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::{Attribution, AuthenticationAssurance, Decision};
 
     #[test]
-    fn assurance_order_is_monotonic() {
-        assert!(AuthenticationAssurance::Aal0 < AuthenticationAssurance::Aal1);
-        assert!(AuthenticationAssurance::Aal3 < AuthenticationAssurance::Aal4);
-    }
-
-    #[test]
-    fn only_immediate_decisions_proceed() {
-        assert!(Decision::Allow.may_proceed());
-        assert!(Decision::Redact.may_proceed());
-        assert!(!Decision::ApprovalRequired.may_proceed());
-        assert!(!Decision::Deny.may_proceed());
+    fn obligations_are_distinct_from_unconditional_allow() {
+        assert_ne!(Decision::Allow, Decision::Redact);
+        assert_ne!(Decision::Allow, Decision::ConstrainedAllow);
+        assert_ne!(
+            AuthenticationAssurance::Anonymous,
+            AuthenticationAssurance::Workload
+        );
     }
 
     #[test]

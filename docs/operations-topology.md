@@ -5,6 +5,21 @@ Status: planned operational contract
 All features in this document are optional. A single Aetherheim instance with
 SQLite and an in-process bounded cache remains a supported simple topology.
 
+## Installation choices
+
+| Installation | Required services | Qualification |
+| --- | --- | --- |
+| Personal | One binary with local SQLite and blobs | v0.227.0 |
+| Standard reference | One server, PostgreSQL and local blobs | v0.228.0 |
+| Clustered reference | Multiple nodes, qualified shared PostgreSQL, shared S3-compatible blobs and a load balancer | v0.297.0 |
+
+Security policy, storage provider, application topology and enabled modules
+are separate choices. The table names reference combinations. Additional
+combinations require their own evidence. Each recipe tests startup and use
+with optional providers disabled, then adds a separate case for each enabled
+provider and its failure behavior. An explicitly required service failing
+at runtime must never silently change the installation profile.
+
 ## Cache Offload And Valkey
 
 `aetherheim-cache` defines a provider-neutral, bounded ephemeral cache

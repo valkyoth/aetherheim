@@ -4,6 +4,15 @@ All notable changes to Aetherheim are documented here.
 
 ## Unreleased
 
+- Reordered the untagged roadmap around a working local page, site ownership,
+  visual editing, recovery and independent deployment qualification. Added
+  explicit prerequisites and milestone-specific acceptance checks.
+- Updated Rust to 1.101.0, cargo-deny to 0.22.3 and cargo-audit to 0.23.0.
+  Added scheduled tool checks and refreshed the SBOM.
+- Removed boolean authorization shortcuts and ordered assurance labels.
+  CLI errors omit unknown arguments. Release checks now parse candidates,
+  check roadmap dependencies and compare tested Git inputs.
+- Extended the 500-line code limit check to shell, Python and Ruby scripts.
 - Clarified that Android and iOS are not server or embedding targets, removed
   their misleading pre-1.0 build claims, and added a granular post-1.0 roadmap
   for secure, fully native applications that connect to supported Aetherheim

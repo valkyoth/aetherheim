@@ -31,4 +31,4 @@ for tool in cargo-deny cargo-audit cargo-sbom; do
 done
 
 ruby scripts/check_action_pins.rb "$workflow_dir"
-echo "toolchain, action pins, and Rust/Cargo release tools are current"
+echo "Rust and Cargo tool pins are current, action pin format verified"

@@ -1,10 +1,12 @@
 <p align="center">
-  <b>Security-first, API-native content operating system in Rust.</b><br>
+  <b>A self-hosted, API-first CMS in Rust.</b><br>
   Easy at the surface, typed and portable at the core, capability-secure at extension boundaries.
 </p>
 
 <div align="center">
   <a href="docs/IMPLEMENTATION_PLAN.md">Implementation Plan</a>
+  ·
+  <a href="docs/VERSION_PLAN.md">Version Guide</a>
   ·
   <a href="docs/RELEASE_PLAN.md">Release Plan</a>
   ·
@@ -23,7 +25,7 @@
 
 # Aetherheim
 
-Aetherheim is a planned self-hostable content operating system: structured
+Aetherheim is a planned self-hosted content management system (CMS) with structured
 content, themes, capability-bound plugins, multilingual and multi-domain
 publishing, media, memberships, commerce, portable data, and verifiable
 operations in one modular product.
@@ -64,7 +66,7 @@ application.
 - Optional Valkey cache offload, multi-node operation, OpenBao secret bootstrap,
   and Fluxheim proxy/load-balancer deployments have separate fail-closed
   qualification gates; none is required for a simple installation.
-- Aetherheim uses the reviewed `sanitization` crate for secret memory and bans
+- Aetherheim plans to use the `sanitization` crate for secret memory and bans
   direct or transitive `zeroize`; sanitization is proportional to credible
   secret lifetime and exposure risk.
 - `no_std` is required for portable domain and proof contracts where practical.
@@ -78,7 +80,7 @@ application.
   media tools, and WebAssembly Component Model execution use mature admitted
   foundations behind Aetherheim contracts; the project does not build its own
   engines or security protocols merely to reduce dependencies.
-- Normal Rust source files may never exceed 500 lines.
+- Code files, including scripts, may never exceed 500 lines.
 
 ## Platform Direction
 
@@ -107,7 +109,7 @@ scripts/acceptance.sh all
 ```
 
 The full repository gate also requires the exact release tools pinned in CI:
-`cargo-deny 0.20.2`, `cargo-audit 0.22.2`, and `cargo-sbom 0.10.0`.
+`cargo-deny 0.22.3`, `cargo-audit 0.23.0`, and `cargo-sbom 0.10.0`.
 
 The current CLI exposes only truthful foundation diagnostics:
 

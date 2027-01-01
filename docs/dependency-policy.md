@@ -49,9 +49,10 @@ crates.
 
 `zeroize` is prohibited as either a direct or transitive crate. This also means
 an otherwise acceptable crate cannot be admitted while its selected feature
-graph brings in `zeroize`. The currently inspected `openbao` 2.1.2 graph does
-so through `secrecy` and parts of its default rustls stack; OpenBao work
-therefore remains blocked until an in-process or separately contained
+graph brings in `zeroize`. On 1 January 2027 both the default and minimal
+KV2/token native TLS profiles in the `openbao` 2.3.1 sibling lockfile pulled in
+`zeroize` via `reqwest` and `rustls-pki-types`. The SDK now uses
+`sanitization-secrecy`. OpenBao remains blocked until an in-process or separately contained
 zeroize-free graph is available and reviewed. Process isolation does not waive
 the repository's zeroize prohibition.
 

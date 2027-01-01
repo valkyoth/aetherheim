@@ -1,13 +1,13 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-08-02T15:51:41Z",
+    "created": "2027-01-01T09:39:10Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/aetherheim-b99ad75c-1003-4e36-b422-1a672942023a",
+  "documentNamespace": "https://spdx.org/spdxdocs/aetherheim-da8400fa-5d93-470d-911f-2b8dda79b2e0",
   "files": [
     {
       "SPDXID": "SPDXRef-File-aetherheim",
@@ -125,79 +125,67 @@
   "name": "aetherheim",
   "packages": [
     {
-      "SPDXID": "SPDXRef-Package-aetherheim-proof-core-0.1.0",
-      "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
-      "licenseConcluded": "EUPL-1.2",
-      "licenseDeclared": "EUPL-1.2",
-      "name": "aetherheim-proof-core",
-      "versionInfo": "0.1.0"
-    },
-    {
       "SPDXID": "SPDXRef-Package-aetherheim-0.1.0",
       "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
       "licenseConcluded": "EUPL-1.2",
       "licenseDeclared": "EUPL-1.2",
       "name": "aetherheim",
       "versionInfo": "0.1.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-aetherheim-testkit-0.1.0",
+      "SPDXID": "SPDXRef-Package-aetherheim-proof-core-0.1.0",
       "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
       "licenseConcluded": "EUPL-1.2",
       "licenseDeclared": "EUPL-1.2",
-      "name": "aetherheim-testkit",
+      "name": "aetherheim-proof-core",
       "versionInfo": "0.1.0"
     },
     {
       "SPDXID": "SPDXRef-Package-aetherheim-bounds-0.1.0",
       "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
       "licenseConcluded": "EUPL-1.2",
       "licenseDeclared": "EUPL-1.2",
       "name": "aetherheim-bounds",
       "versionInfo": "0.1.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-aetherheim-core-0.1.0",
+      "SPDXID": "SPDXRef-Package-aetherheim-ids-0.1.0",
       "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
       "licenseConcluded": "EUPL-1.2",
       "licenseDeclared": "EUPL-1.2",
-      "name": "aetherheim-core",
+      "name": "aetherheim-ids",
+      "versionInfo": "0.1.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-aetherheim-testkit-0.1.0",
+      "downloadLocation": "NONE",
+      "licenseConcluded": "EUPL-1.2",
+      "licenseDeclared": "EUPL-1.2",
+      "name": "aetherheim-testkit",
       "versionInfo": "0.1.0"
     },
     {
       "SPDXID": "SPDXRef-Package-aetherheim-config-0.1.0",
       "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
       "licenseConcluded": "EUPL-1.2",
       "licenseDeclared": "EUPL-1.2",
       "name": "aetherheim-config",
       "versionInfo": "0.1.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-aetherheim-ids-0.1.0",
+      "SPDXID": "SPDXRef-Package-aetherheim-core-0.1.0",
       "downloadLocation": "NONE",
-      "homepage": "https://github.com/valkyoth/aetherheim",
       "licenseConcluded": "EUPL-1.2",
       "licenseDeclared": "EUPL-1.2",
-      "name": "aetherheim-ids",
+      "name": "aetherheim-core",
       "versionInfo": "0.1.0"
     }
   ],
   "relationships": [
     {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-ids-0.1.0",
-      "relationshipType": "GENERATED_FROM",
-      "spdxElementId": "SPDXRef-File-aetherheim_ids"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-0.1.0",
-      "relationshipType": "GENERATED_FROM",
-      "spdxElementId": "SPDXRef-File-aetherheim"
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-core-0.1.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-aetherheim-config-0.1.0"
     },
     {
       "relatedSpdxElement": "SPDXRef-File-aetherheim",
@@ -205,12 +193,62 @@
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
     {
-      "relatedSpdxElement": "SPDXRef-File-aetherheim_config",
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-proof-core-0.1.0",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-File-aetherheim_proof_core"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-proof-core-0.1.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-config-0.1.0",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-File-aetherheim_config"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-aetherheim_ids",
       "relationshipType": "DESCRIBES",
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
     {
-      "relatedSpdxElement": "SPDXRef-File-aetherheim_ids",
+      "relatedSpdxElement": "SPDXRef-File-aetherheim_proof_core",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-bounds-0.1.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-ids-0.1.0",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-File-aetherheim_ids"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-aetherheim_core",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-aetherheim_bounds",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-core-0.1.0",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-File-aetherheim_core"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-testkit-0.1.0",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-File-aetherheim_testkit"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-aetherheim_testkit",
       "relationshipType": "DESCRIBES",
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
@@ -225,12 +263,17 @@
       "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
     },
     {
-      "relatedSpdxElement": "SPDXRef-File-aetherheim_proof_core",
-      "relationshipType": "DESCRIBES",
-      "spdxElementId": "SPDXRef-DOCUMENT"
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-0.1.0",
+      "relationshipType": "GENERATED_FROM",
+      "spdxElementId": "SPDXRef-File-aetherheim"
     },
     {
-      "relatedSpdxElement": "SPDXRef-File-aetherheim_core",
+      "relatedSpdxElement": "SPDXRef-Package-aetherheim-core-0.1.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-File-aetherheim_config",
       "relationshipType": "DESCRIBES",
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
@@ -238,61 +281,11 @@
       "relatedSpdxElement": "SPDXRef-Package-aetherheim-ids-0.1.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-File-aetherheim_testkit",
-      "relationshipType": "DESCRIBES",
-      "spdxElementId": "SPDXRef-DOCUMENT"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-proof-core-0.1.0",
-      "relationshipType": "GENERATED_FROM",
-      "spdxElementId": "SPDXRef-File-aetherheim_proof_core"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-aetherheim-ids-0.1.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-aetherheim-testkit-0.1.0"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-proof-core-0.1.0",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-config-0.1.0",
-      "relationshipType": "GENERATED_FROM",
-      "spdxElementId": "SPDXRef-File-aetherheim_config"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-core-0.1.0",
-      "relationshipType": "GENERATED_FROM",
-      "spdxElementId": "SPDXRef-File-aetherheim_core"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-core-0.1.0",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-aetherheim-config-0.1.0"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-bounds-0.1.0",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-File-aetherheim_bounds",
-      "relationshipType": "DESCRIBES",
-      "spdxElementId": "SPDXRef-DOCUMENT"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-core-0.1.0",
-      "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-aetherheim-0.1.0"
-    },
-    {
-      "relatedSpdxElement": "SPDXRef-Package-aetherheim-testkit-0.1.0",
-      "relationshipType": "GENERATED_FROM",
-      "spdxElementId": "SPDXRef-File-aetherheim_testkit"
     }
   ],
   "spdxVersion": "SPDX-2.3"

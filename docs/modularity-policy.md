@@ -9,8 +9,9 @@
 - Portable core crates do not depend on host adapters.
 - Feature flags may not silently enable network, filesystem, secrets, signing,
   identity-provider, database, media-processor, or extension authority.
-- Non-generated Rust files must not exceed 500 lines. At 300 lines, review the
-  file for a coherent split.
+- Code files must not exceed 500 lines. At 300 lines, review the file for a
+  coherent split. The gate checks Rust, shell, Python and Ruby files under
+  `crates/` and `scripts/`. Extend it before adding a language or source root.
 - Generated files require an identified generator and reproducibility check.
 - Cargo metadata is the source for dependency-layer, facade-purity, feature,
   no_std/std, duplicate-version, package-purpose, and workspace-inheritance

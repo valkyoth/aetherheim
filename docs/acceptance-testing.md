@@ -122,6 +122,21 @@ This is a minimum, not a closed list. Every new command, endpoint, workflow,
 provider capability, security control, and documented recovery action adds its
 own executable success and failure scenarios.
 
+## Accumulating launchable journeys
+
+Start with the foundation executable. Add the SQLite CLI at v0.33.0, browser
+at v0.36.0, offline recovery at v0.37.0 and full preview at v0.88.0.
+Preserve the early site as a migration fixture. Extend to authenticated
+publication at v0.145.0 and an illustrated site at v0.179.0. The v0.180.0
+usability study records where a first-time user needed help, alongside
+automated checks for the same tasks.
+
+At v0.203.0 the browser account suite runs on SQLite. Each new database
+must replay it against live instances. Each enabled cache, secret, proxy
+or cluster profile adds applicable failure cases before its support claim.
+The v0.297.0 cluster journey includes losing a node during session revocation.
+At v0.359.0 repeat the accumulated scenarios from clean signed packages.
+
 ## Database Matrix
 
 The same provider-neutral journey suite runs against every supported database:

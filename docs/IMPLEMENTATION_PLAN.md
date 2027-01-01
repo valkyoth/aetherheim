@@ -91,7 +91,7 @@ they do not define the domain.
 
 ## Non-Negotiable Engineering Rules
 
-- Pin and use the latest stable Rust; the foundation pin is `1.97.1`.
+- Pin and use the latest stable Rust; the foundation pin is `1.101.0`.
 - Rust edition 2024 and Cargo resolver 3.
 - Before every release, check the Rust stable manifest, CI action pins, and
   external Cargo security-tool versions. Update promptly for security fixes.
@@ -123,8 +123,8 @@ they do not define the domain.
   evidence, review, and pentest.
 - Main crate `aetherheim` is a facade and product entry point, not the home of
   all implementation.
-- Non-generated Rust source files must stay at or below 500 lines. Review for a
-  split when a file approaches 300 lines.
+- Code files, including scripts, must stay at or below 500 lines. Review for
+  a split when a file approaches 300 lines.
 - Every behavior is designed for unit, property, conformance, fuzz,
   integration, failure, migration, and end-to-end testing as applicable.
 - Every implemented public or operational capability has a launchable
@@ -143,8 +143,8 @@ established pre-1.0 numbering may extend beyond `v0.99.0`; existing version
 identities are never renumbered after release evidence or compatibility
 fixtures refer to them.
 
-A minimal requirement/control/scenario registry begins before runtime product
-work. Every later milestone adds stable requirements, threats, executable or
+A minimal requirement/control/scenario registry begins before the first CMS
+feature. Every later milestone adds stable requirements, threats, executable or
 manual scenarios, owning version, implementation links, current evidence, and
 exceptions in the same change. The later compliance catalog extends these IDs
 with standards mappings; it does not reconstruct early traceability.
@@ -300,8 +300,9 @@ provider or platform behavior.
   obligations before receiving a usable capability; there is no convenient
   boolean `may_proceed` escape hatch.
 - Security profiles are generated, diffable policy bundles with conformance
-  scenarios. Personal and Standard remain approachable defaults; Hardened,
-  Regulated, Clustered, and Air-gapped behavior is opt-in and explicit.
+  scenarios. Personal and Standard remain approachable defaults. Hardened and
+  Regulated policies, clustering and offline operation have independent,
+  explicit compatibility requirements.
 
 Canonical content uses a versioned document envelope containing document,
 revision, schema, locale/direction, provenance, namespaced block kinds, stable
@@ -323,6 +324,27 @@ server rendering, native applications, search, and extension host calls.
 Rendering compiles it to a sink-neutral Render IR; only final sinks perform
 context-specific escaping.
 
+## Authoring and operations
+
+The first page uses the smallest durable subset of the structured document
+and SQLite contracts. Its fixtures become required migration inputs. The
+preview accepts plain text through a one-time local capability. It runs only
+in a development build. Later revisions introduce policy-scoped commands,
+an authenticated owner and an accessible built-in theme. The same browser
+journey grows with the editor, visual schema builder, layout tools, media
+library, calendar, permissions, backups and extension recovery.
+
+A first-time owner should be able to publish and recover a site using the
+on-screen instructions. Observe actual users, record where they need help,
+correct those steps and repeat the study. Keep the public API equivalent to
+the UI for every supported operation.
+
+Run the worker, scheduler and outbox dispatcher as services within the
+single binary or as separate roles. Each uses the same durable job records,
+lease ownership, retry limits, idempotency and operator recovery actions.
+Job administration distinguishes failed work from an uncertain external
+effect. Require reconciliation before repeating an uncertain operation.
+
 ## Authority And Proof Boundary
 
 Aetherheim 1.0 uses conventional storage. Proof-ready contracts include
@@ -330,7 +352,12 @@ actor/effective-actor/executor attribution, authentication assurance,
 canonical command intent fields, revision roots, release manifests, render
 artifact manifests, evidence references, audit roots, and operation receipts.
 
-They must not claim signatures, legal compliance, or truth beyond the evidence
+Authentication evidence distinguishes anonymous, single-factor, multi-factor
+and workload contexts. These labels carry no ordering or standards claim.
+Any mapping to a NIST assurance level requires evidence for the entire
+authentication process. A decision label cannot issue a capability.
+
+Proof-ready contracts must not claim signatures, legal compliance, or truth beyond the evidence
 actually available. Imported author names remain `import-attributed`.
 
 Post-1.0 integration, if admitted, lives outside core domain crates:
@@ -508,12 +535,12 @@ Security work is continuous, not a final phase:
 5. fuzz parser and state-machine boundaries;
 6. test crash, retry, idempotency, rollback, and resource exhaustion;
 7. update operator guidance and non-claims;
-8. run all local and CI gates;
+8. run the local gates and commit a reproducible candidate locally;
 9. call out that the candidate is ready for the applicable pentest;
 10. consume temporary root `PENTEST.md` findings when supplied, remediate,
     test, update the permanent report, and remove the scratch file;
-11. after a green report, commit and wait for GitHub; fix and record any GitHub
-    failures; and
+11. commit the green report, wait for the user’s branch push and GitHub
+    results, and record fixes and applicable retests,
 12. tag and push only after the user explicitly instructs it.
 
 Security-critical caches include every tenant, site, environment, locale,
@@ -642,33 +669,33 @@ reference documentation from the same source used by validation.
 
 ## Implementation Sequence
 
-The authoritative sequence is [RELEASE_PLAN.md](RELEASE_PLAN.md). In broad
-terms:
+Use the [version guide](VERSION_PLAN.md) to find a stage and the
+[release plan](RELEASE_PLAN.md) for individual prerequisites and acceptance.
+Each milestone extends previous working journeys.
 
-1. repository discipline and portable foundations;
-2. canonical values, schemas, documents, queries, policy, events, and proof
-   records, including aggregate budgets, typed obligations, and `ContentView`;
-3. SQLite/local blobs and a real loopback-only CMS developer preview, then
-   admitted production database clients, APSP conformance, archives, cache,
-   secrets, shared blobs, and fenced migration;
-4. content commands, revisions, workflows, taxonomy, navigation, routing,
-   production HTTP/TLS, APIs, audit, and identity;
-5. safe rendering, admin shell, editor, themes, media admission/derivatives,
-   delivery, and search;
-6. capability contracts, admitted mature Component Model runtime integration,
-   isolated extension UI, packages, and lifecycle;
-7. multilingual, multisite, forms, mail, memberships, comments, automation,
-   bookings, privacy-preserving analytics, and optional proposal-only AI;
-8. first-party commerce in small invariant-driven passes;
-9. compliance controls, source-specific migration tooling, backup creation,
-   isolated restore/promotion, native server/container/air-gap packaging,
-   clustered deployment, Fluxheim compatibility, endurance, and full-system
-   hardening;
-10. contract freezes, independent reviews, release candidates, and 1.0;
-11. post-1.0 native Android and iOS clients in independently releasable,
-   security-qualified passes; and
-12. optional later post-1.0 Skrifheim Witness and Authoritative modes after
-   external entry conditions are met.
+1. Establish tooling, release evidence, dependency feasibility and live tests.
+2. Publish and recover a local SQLite page from the CLI and browser.
+3. Extend the same page into portable content, policy, storage and query
+   contracts. Verify fixture migration and cross-platform preview behavior.
+4. Establish classification, key management, abuse limits, observability,
+   publishing, background execution and isolated recovery before remote use.
+5. Qualify TLS and authenticated management. Deliver guided ownership, the
+   starter theme and a real owner publication journey.
+6. Build visual authoring, image management, usability, recovery, public APIs,
+   accounts and collaboration on that working site.
+7. Qualify PostgreSQL, packaged installations and proxy profiles. Extend
+   media and plugins. Qualify each additional database independently.
+8. Add optional cache, secret import, shared storage and application failover.
+   Each feature receives separate disabled, success and failure scenarios.
+9. Extend multilingual and multisite publishing, communication, membership,
+   bookings, analytics, optional AI, commerce and source-specific migration.
+10. Repeat every supported installation journey, freeze contracts, complete
+    independent reviews and qualify the stable artifacts through release
+    candidates and 1.0.
+11. Build Android and iOS shells before device-dependent features. Connect
+    directly to compatible self-hosted sites without a central account.
+12. Keep Skrifheim integration conditional on both projects meeting their
+    independent entry criteria.
 
 ## Definition Of 1.0
 

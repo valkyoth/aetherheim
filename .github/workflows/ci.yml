@@ -1,6 +1,8 @@
 name: Rust CI
 
 on:
+  schedule:
+    - cron: "15 5 * * 1"
   push:
     branches: [main]
   pull_request:
@@ -24,9 +26,12 @@ jobs:
         run: rustup show
       - name: Install current release tools
         run: |
-          cargo install --locked cargo-deny --version 0.20.2
-          cargo install --locked cargo-audit --version 0.22.2
+          cargo install --locked cargo-deny --version 0.22.3
+          cargo install --locked cargo-audit --version 0.23.0
           cargo install --locked cargo-sbom --version 0.10.0
+      - name: Check tool freshness
+        if: github.event_name == 'schedule'
+        run: scripts/check_latest_tools.sh
       - name: Run local check gate
         run: scripts/checks.sh
       - name: Check dependency and licence policy
@@ -48,7 +53,7 @@ jobs:
       - name: Install pinned Rust toolchain
         run: rustup show
       - name: Test workspace
-        run: cargo test --workspace --all-features
+        run: cargo test --locked --workspace --all-features
 
   targets:
     name: Target check (${{ matrix.target }})
@@ -73,7 +78,7 @@ jobs:
       - name: Install target
         run: rustup target add ${{ matrix.target }}
       - name: Check portable libraries
-        run: cargo check --workspace --lib --target ${{ matrix.target }}
+        run: cargo check --locked --workspace --lib --target ${{ matrix.target }}
 
   no-std:
     name: Freestanding no_std portability
@@ -86,7 +91,7 @@ jobs:
         run: rustup target add x86_64-unknown-none
       - name: Check no_std contract crates
         run: |
-          cargo check -p aetherheim-bounds --target x86_64-unknown-none
-          cargo check -p aetherheim-core --target x86_64-unknown-none
-          cargo check -p aetherheim-ids --target x86_64-unknown-none
-          cargo check -p aetherheim-proof-core --target x86_64-unknown-none
+          cargo check --locked -p aetherheim-bounds --target x86_64-unknown-none
+          cargo check --locked -p aetherheim-core --target x86_64-unknown-none
+          cargo check --locked -p aetherheim-ids --target x86_64-unknown-none
+          cargo check --locked -p aetherheim-proof-core --target x86_64-unknown-none

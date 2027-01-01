@@ -9,7 +9,7 @@ foundation for Aetherheim. It is not a usable CMS release.
 
 ## Added
 
-- Rust 1.97.1, edition 2024, resolver 3 workspace.
+- Rust 1.101.0, edition 2024, resolver 3 workspace.
 - Minimal-dependency main facade/binary plus focused first-party support crates;
   the initial graph happens to contain no external crates.
 - `no_std` core, bounds, identifier, and proof-readiness contracts.
@@ -37,8 +37,20 @@ foundation for Aetherheim. It is not a usable CMS release.
   optional user-authorised cumulative batches capped at 15 releases.
 - crates.io publication disabled for every package.
 
+## Roadmap and compatibility
+
+The [version guide](../docs/VERSION_PLAN.md) indexes the reordered, untagged
+work. The first local publication is planned for v0.33.0. Existing private
+foundation callers should replace numeric assurance ordering with explicit
+evidence handling. Decision labels no longer have a boolean proceed method.
+The CLI rejects trailing arguments and omits unknown input from diagnostics.
+No stored user data requires migration. To undo the foundation update, build
+the prior source and its matching toolchain and SBOM together.
+
 ## Security Notes
 
+- Release evidence now checks candidate inputs against Git history. The
+  [release process](../docs/release-workflow.md) describes report-only changes.
 - GitHub gate portability was corrected after the initial CI run exposed an
   undeclared ripgrep dependency; shell gates now use standard `grep` and reject
   reintroduction of `rg` commands.
@@ -46,9 +58,10 @@ foundation for Aetherheim. It is not a usable CMS release.
   by the mandatory committed-SBOM drift gate.
 - No external Rust crates are needed by the initial foundation; future crates
   require discussion, exact pinning, admission review, and boundary tests.
-- The inspected `openbao` 2.1.2 graph is not yet admissible because it currently
-  contains transitive `zeroize`, including through `secrecy` and parts of its
-  default rustls stack; OpenBao support waits for a zeroize-free graph.
+- Both checked `openbao` 2.3.1 profiles still bring in `zeroize` through
+  `reqwest` and `rustls-pki-types`. OpenBao remains optional and blocked.
+- Updated cargo-deny to 0.22.3 and cargo-audit to 0.23.0. Scheduled CI
+  checks tool freshness weekly.
 - All networking, authentication, storage, rendering, upload, extension, and
   commerce behavior remains unimplemented and fail closed.
 - Skrifheim is not integrated and is not a 1.0 dependency.

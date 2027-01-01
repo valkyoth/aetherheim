@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
-version="${1:-0.1.0}"
-manifest_version="$(sed -n 's/^version = "\([0-9][0-9.]*\)"$/\1/p' Cargo.toml | head -n 1)"
+manifest_version="$(python3 scripts/workspace_version.py)"
+version="${1:-$manifest_version}"
 if [ "$manifest_version" != "$version" ]; then
     echo "workspace version ${manifest_version} does not match ${version}" >&2
     exit 1

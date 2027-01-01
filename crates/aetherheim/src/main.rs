@@ -21,12 +21,18 @@ fn doctor() {
 }
 
 fn main() -> ExitCode {
-    match env::args().nth(1).as_deref() {
+    let mut args = env::args_os().skip(1);
+    let command = args.next();
+    if args.next().is_some() {
+        eprintln!("unexpected arguments");
+        return ExitCode::from(2);
+    }
+    match command.as_deref().map(|value| value.to_str().unwrap_or("")) {
         None | Some("help" | "--help" | "-h") => print_help(),
         Some("--version" | "-V") => println!("aetherheim {}", aetherheim::version()),
         Some("doctor") => doctor(),
-        Some(command) => {
-            eprintln!("unknown command: {command}");
+        Some(_) => {
+            eprintln!("unknown command");
             return ExitCode::from(2);
         }
     }

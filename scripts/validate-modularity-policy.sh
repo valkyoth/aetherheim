@@ -7,9 +7,10 @@ if [ "$mode" != "check" ]; then
     exit 2
 fi
 
-violations="$(find crates -type f -name '*.rs' -exec wc -l {} \; | awk '$1 > 500 { print }')"
+violations="$(find crates scripts -type f \( -name '*.rs' -o -name '*.py' -o -name '*.rb' -o -name '*.sh' \) \
+    -exec awk 'FNR == 501 { print FILENAME }' {} +)"
 if [ -n "$violations" ]; then
-    echo "Rust files exceed 500 lines:" >&2
+    echo "Code files exceed 500 lines:" >&2
     echo "$violations" >&2
     exit 1
 fi

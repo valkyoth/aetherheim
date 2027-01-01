@@ -2,7 +2,7 @@
 
 ## Foundation Controls
 
-- Rust 1.97.1 pinned and checked against the official stable channel.
+- Rust 1.101.0 pinned and checked against the official stable channel.
 - Edition 2024, resolver 3, overflow checks in release, aborting release panic.
 - Unsafe code forbidden across the current workspace.
 - Minimal external dependency policy with discussion, exact pins, an admission
@@ -11,18 +11,17 @@
   reviewed `sanitization` crate with proportional data-classification and
   performance gates.
 - crates.io publication disabled in every package.
-- Non-generated Rust files capped at 500 lines.
+- Rust and script files capped at 500 lines.
 - Core portable contracts are `no_std`.
 - Strict Clippy and documentation lints.
 - Launchable black-box foundation smoke in the ordinary local and CI gate.
-- A stable requirement/threat/control/scenario registry begins before runtime
-  product work and rejects unowned or stale evidence.
 - Full-SHA GitHub Actions, least-privilege workflow permissions, Dependabot,
   CodeQL default setup, Cargo deny/audit, SBOM, and human-controlled individual
   or explicitly authorised cumulative pentest gates.
 
 ## Product Controls Required Before Claims
 
+- a requirement and scenario registry that rejects unowned or stale evidence,
 - typed validation and resource budgets at every untrusted boundary;
 - APSP portable storage semantics, a reference interpreter, differential
   histories, ambiguous-commit resolution, and exact provider manifests;

@@ -11,4 +11,5 @@ cargo audit
 scripts/check_pentest_evidence.py "$version"
 
 echo "v${version} evidence is ready"
-echo "commit the report/candidate, wait for GitHub, and do not tag or push without explicit user instruction"
+echo "commit the report and wait for the user's branch push and GitHub results"
+echo "do not tag or push without explicit user instruction"

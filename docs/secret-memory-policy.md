@@ -16,9 +16,9 @@ must be reviewed before it enters the workspace. Interop features that add
 `zeroize` are prohibited.
 
 The planned `openbao` integration has the same admission requirements. The
-currently inspected `openbao` 2.1.2 graph contains `zeroize` through `secrecy`
-and parts of its default rustls stack, so that version cannot be admitted to
-Aetherheim. An explicit decision milestone may select an in-process adapter or
+inspected `openbao` 2.3.1 dependency graph still includes `zeroize` via
+`reqwest` and `rustls-pki-types` with both default and minimal native TLS
+features. An explicit decision milestone may select an in-process adapter or
 a separately contained sidecar, but either distributed dependency graph must
 remain zeroize-free. If neither is safe and practical, OpenBao stays
 unsupported. Aetherheim does not implement a replacement TLS/OpenBao stack.
