@@ -50,7 +50,11 @@
 - signed artifacts, checksums, SBOM, provenance, and rollback policy;
 - real-process, live-provider, packaged-artifact, and injected-failure
   acceptance evidence; mocks cannot establish a support claim.
-- disabled-by-default classified AI operations and proposal-only outputs;
+- optional [AI assistants](AI_ASSISTANTS.md) disabled by default, verified
+  data-only models, confined workers, declared read tools, bounded spending,
+  no implicit egress, live task qualification and human-reviewed suggestions;
+- separate language preferences and visibility-checked visitor links,
+  inert starter kits and recovery from failed dashboard package updates;
   privacy-preserving first-party analytics remains non-authoritative.
 
 Controls are release-scoped. A planned control is not an implemented control.

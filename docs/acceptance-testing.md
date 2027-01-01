@@ -135,7 +135,36 @@ At v0.203.0 the browser account suite runs on SQLite. Each new database
 must replay it against live instances. Each enabled cache, secret, proxy
 or cluster profile adds applicable failure cases before its support claim.
 The v0.297.0 cluster journey includes losing a node during session revocation.
-At v0.359.0 repeat the accumulated scenarios from clean signed packages.
+At v0.368.0 test the graphical owner journey. At v0.378.0 publish a
+multilingual site with AI absent. At v0.426.0 test assisted operation and
+return to manual operation. At v0.430.0 repeat the accumulated scenarios
+from clean signed packages.
+
+## Owner and assistant acceptance
+
+Register these scenario families before their first implementation. Add
+launchable profiles to the existing runner as the capabilities land. The
+names below are planned identifiers, not available foundation commands.
+
+| Family | Required observable result |
+| --- | --- |
+| OWNER-GUI | A first-time owner starts from a signed graphical installer. Exercise each kit, customisation, dashboard theme and plugin changes, real test domain, publishing, update, rollback and restore without a terminal. |
+| LANG-MANUAL | Two admins use different interface languages. Translate, review and release a shop manually. Check translated slugs, missing pages, visitor choices, keyboard navigation, disabled scripts, shared caches and theme changes. |
+| AI-OFF | Run both journeys without AI. Verify no AI process, download, background request, credential dependency or provider traffic on clean install, upgrade, withdrawal and restore. |
+| AI-LOCAL | Import verified third-party weights and a separately packaged agent offline. Capture worker identity, network isolation, memory, latency, correction quality, cancellation, unload and restart on a CPU-only host. |
+| AI-WRITE | Generate and revise a complete article and a recurring digest. Prove a duplicate job, prompt instructions or revoked editor cannot create an extra proposal or a public post. |
+| AI-TRANSLATE | Exercise real language pairs across a shop, interrupt and resume a batch, preserve human edits and publish only a reviewed language through ordinary controls. |
+| AI-SHOP | Reconcile the report to known events and currency totals, suppress small groups and inspect the actual model input. Compare orders, payments, prices, stock and outbound messages before and after advice. |
+| AI-REMOTE | For each enabled endpoint capture approved payloads with synthetic data, reconcile metering and test provider loss, changed terms and revocation without fallback. |
+| AI-REVIEW | Run every advertised task against its exact model, agent and locale. Test cross-site denial, misleading input, stale outputs, deletion, resource limits, emergency stop, review and undo. |
+
+Apply the [assistant evaluation rules](AI_ASSISTANTS.md) per task. Keep
+automated browser and process evidence alongside independent human studies.
+Pin the task list, participant criteria, assistance rules and pass thresholds
+before recruiting. Record task failures, correction time and accessibility
+barriers, fix and repeat with new participants. Do not retain private site
+data in test evidence. Repeat the relevant journeys on each supported live
+database and deployment profile and on signed release candidates.
 
 ## Database Matrix
 

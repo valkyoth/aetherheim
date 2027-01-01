@@ -45,6 +45,8 @@ application.
 | crates.io publishing | Disabled | Every package has `publish = false` |
 | HTTP, storage, rendering, admin UI | Not implemented | Planned in small pre-1.0 milestones |
 | Themes and plugins | Not implemented | Contracts precede sandbox/runtime work |
+| No-code site building and multilingual publishing | Planned | Starter kits, visual design tools, dashboard languages and a built-in visitor language switcher |
+| [AI assistants](docs/AI_ASSISTANTS.md) | Planned, off by default | Separately supplied models and agents for private drafts, corrections, translation and merchant feedback |
 | Skrifheim integration | Deferred | Optional post-1.0 only after both projects are stable |
 | Production readiness | Not ready | `1.0.0` is the first serious production target |
 

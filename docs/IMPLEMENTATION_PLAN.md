@@ -79,8 +79,10 @@ they do not define the domain.
 - Media decoders run behind worker/process isolation. WASM is not forced onto
   workloads for which it is unsuitable.
 - Compliance packs provide controls and evidence, never legal certification.
-- AI remains optional, disabled by default, scoped, provenance-labelled, and
-  unable to bypass normal validation or publication.
+- [AI assistants](AI_ASSISTANTS.md) are disabled by default. Third parties
+  provide models and can author bounded agent recipes. Aetherheim owns
+  permission checks, execution limits, review and attribution. An installed
+  model cannot publish, contact customers or alter commerce state.
 - First-party analytics is privacy-preserving, bounded, consent-aware, and
   non-authoritative. Optional AI providers receive only named classified
   operations; their outputs remain reviewable proposals.
@@ -180,6 +182,7 @@ boundaries include:
 - `aetherheim-policy`
 - `aetherheim-events`
 - `aetherheim-api-types`
+- `aetherheim-ai-contracts`
 - `aetherheim-plugin-contracts`
 - `aetherheim-theme-contracts`
 - `aetherheim-archive`
@@ -210,7 +213,7 @@ boundaries include:
 - `aetherheim-comments`
 - `aetherheim-automation`
 - `aetherheim-analytics`
-- `aetherheim-ai`
+- `aetherheim-ai` (task grants, workflow and review)
 - `aetherheim-commerce`
 - `aetherheim-compliance`
 - `aetherheim-control-catalog`
@@ -240,6 +243,9 @@ boundaries include:
 - `aetherheim-theme`
 - `aetherheim-plugin-host`
 - `aetherheim-plugin-runtime`
+- `aetherheim-ai-local` (isolated process adapter)
+- `aetherheim-ai-remote` (optional outbound adapter)
+- `aetherheim-ai-eval` (test-only evaluation runner)
 - `aetherheim-package`
 - `aetherheim-api`
 - `aetherheim-graphql`
@@ -323,6 +329,20 @@ and compatibility fixtures for REST, GraphQL, TypeScript, Kotlin, Swift,
 server rendering, native applications, search, and extension host calls.
 Rendering compiles it to a sink-neutral Render IR; only final sinks perform
 context-specific escaping.
+
+## A site owner’s path to publication
+
+Prove the no-code experience on a named graphical installation profile.
+An owner can start blank or preview a starter kit, configure a domain,
+choose a theme, customise layouts and patterns, install a plugin, publish
+and maintain the site without a terminal, configuration edits or code.
+Keep technical deployment options and state when a host operator is needed.
+
+Site language, visitor preference, each administrator's interface language
+and the language of a specific document are independent. Core controls
+include a placeable language switcher, language packs, translation status,
+side-by-side editing and per-locale publication. No translation plugin,
+agent or paid account is required. Verify with a real multilingual shop.
 
 ## Authoring and operations
 
@@ -688,13 +708,17 @@ Each milestone extends previous working journeys.
 8. Add optional cache, secret import, shared storage and application failover.
    Each feature receives separate disabled, success and failure scenarios.
 9. Extend multilingual and multisite publishing, communication, membership,
-   bookings, analytics, optional AI, commerce and source-specific migration.
-10. Repeat every supported installation journey, freeze contracts, complete
+   bookings, analytics, AI contracts, commerce and source-specific migration.
+10. Complete graphical setup and maintenance, manual translation and language
+    switching. Verify the entire owner journey with AI absent.
+11. Qualify third-party local models, bounded agents and human-reviewed
+    assistance. Evaluate each enabled remote profile independently.
+12. Repeat every supported installation journey, freeze contracts, complete
     independent reviews and qualify the stable artifacts through release
     candidates and 1.0.
-11. Build Android and iOS shells before device-dependent features. Connect
+13. Build Android and iOS shells before device-dependent features. Connect
     directly to compatible self-hosted sites without a central account.
-12. Keep Skrifheim integration conditional on both projects meeting their
+14. Keep Skrifheim integration conditional on both projects meeting their
     independent entry criteria.
 
 ## Definition Of 1.0
@@ -703,6 +727,11 @@ Each milestone extends previous working journeys.
 
 - an ordinary user can install, author, preview, publish, update, back up, and
   restore without specialist tools;
+- first-time owners complete the no-code and multilingual site studies,
+  including package changes, recovery and accessible language switching;
+- all ordinary journeys pass with AI absent. Independent agent installation,
+  offline CPU proofreading and the required assisted tasks pass the
+  [task-specific release criteria](AI_ASSISTANTS.md) on real models;
 - API-only/headless use is complete;
 - structured content, routing, themes, multilingual domains, media, search,
   forms, workflows, memberships, and commerce profiles meet their documented

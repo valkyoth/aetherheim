@@ -4,6 +4,10 @@ All notable changes to Aetherheim are documented here.
 
 ## Unreleased
 
+- Added 71 pre-1.0 planning milestones for no-code websites, built-in
+  languages, third-party model and agent support, assisted authoring,
+  translation and merchant feedback. Moved final qualification to
+  0.427.0–0.434.0. No AI runtime, dependency or model was added.
 - Reordered the untagged roadmap around a working local page, site ownership,
   visual editing, recovery and independent deployment qualification. Added
   explicit prerequisites and milestone-specific acceptance checks.

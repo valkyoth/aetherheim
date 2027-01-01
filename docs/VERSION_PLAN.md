@@ -19,6 +19,16 @@ covers the human pentest decision, any explicitly authorised batch and tagging.
 | `0.203.0` | Exercise registration, revocation and account recovery from a browser. |
 | `0.217.0` | Migrate the same site between SQLite and PostgreSQL in both directions. |
 | `0.297.0` | Lose an application node during real account and editorial work. |
+| `0.368.0` | Build and maintain a complete site through graphical controls. |
+| `0.378.0` | Run a multilingual shop with a built-in language switcher and no AI. |
+| `0.388.0` | Load a third-party model offline on a CPU-only host using test data. |
+| `0.400.0` | Package and install an independent agent recipe. |
+| `0.405.0` | Review individual grammar corrections offline. |
+| `0.409.0` | Automatically prepare recurring posts for review. |
+| `0.416.0` | Review proposed translations across a whole site. |
+| `0.421.0` | Review shop performance and storefront feedback. |
+| `0.426.0` | Complete the assisted and manual owner journeys. |
+| `0.430.0` | Repeat supported journeys on signed installations. |
 | `1.0.0` | Install the first production release for a qualified configuration. |
 
 ## Full sequence
@@ -42,13 +52,27 @@ covers the human pentest decision, any explicitly authorised batch and tagging.
 | [Shared storage and failover](RELEASE_PLAN.md#shared-storage-and-failover) | `0.290.0` – `0.297.0` |
 | [Additional cluster profiles](RELEASE_PLAN.md#additional-cluster-profiles) | `0.298.0` – `0.300.0` |
 | [Multilingual sites and publishing](RELEASE_PLAN.md#multilingual-sites-and-publishing) | `0.301.0` – `0.312.0` |
-| [Optional AI assistance](RELEASE_PLAN.md#optional-ai-assistance) | `0.313.0` – `0.315.0` |
+| [AI contracts and evaluation design](RELEASE_PLAN.md#ai-contracts-and-evaluation-design) | `0.313.0` – `0.315.0` |
 | [Commerce](RELEASE_PLAN.md#commerce) | `0.316.0` – `0.339.0` |
 | [Privacy and migration](RELEASE_PLAN.md#privacy-and-migration) | `0.340.0` – `0.355.0` |
-| [Release qualification](RELEASE_PLAN.md#release-qualification) | `0.356.0` – `0.363.0` |
+| [Building a site without code](RELEASE_PLAN.md#building-a-site-without-code) | `0.356.0` – `0.364.0` |
+| [Guided installation and maintenance](RELEASE_PLAN.md#guided-installation-and-maintenance) | `0.365.0` – `0.368.0` |
+| [Languages for owners and visitors](RELEASE_PLAN.md#languages-for-owners-and-visitors) | `0.369.0` – `0.378.0` |
+| [AI packages and local inference](RELEASE_PLAN.md#ai-packages-and-local-inference) | `0.379.0` – `0.388.0` |
+| [Agent execution and review](RELEASE_PLAN.md#agent-execution-and-review) | `0.389.0` – `0.400.0` |
+| [Optional remote inference](RELEASE_PLAN.md#optional-remote-inference) | `0.401.0` – `0.403.0` |
+| [Editorial and translation assistants](RELEASE_PLAN.md#editorial-and-translation-assistants) | `0.404.0` – `0.416.0` |
+| [Commerce and site feedback](RELEASE_PLAN.md#commerce-and-site-feedback) | `0.417.0` – `0.422.0` |
+| [Assistant qualification](RELEASE_PLAN.md#assistant-qualification) | `0.423.0` – `0.426.0` |
+| [Release qualification](RELEASE_PLAN.md#release-qualification) | `0.427.0` – `0.434.0` |
 | [Release candidates and production](RELEASE_PLAN.md#release-candidates-and-production) | `1.0.0-rc.1` – `1.0.0` |
 | [Native Android and iOS clients](RELEASE_PLAN.md#native-android-and-ios-clients) | `1.1.0` – `1.23.0` |
 | [Optional Skrifheim integration](RELEASE_PLAN.md#optional-skrifheim-integration) | `1.100.0` – `1.131.0` |
+
+The [assistant plan](AI_ASSISTANTS.md) describes the optional local model,
+agent and remote provider profiles. The 71 owner and assistant milestones
+inserted after `0.355.0` move the former qualification range at `cb5f794`
+from `0.356.0–0.363.0` to `0.427.0–0.434.0`. RC and stable versions are unchanged.
 
 Version numbers identify review stops. A version in the plan does not imply
 a release date or current support. The January 2027 revision reordered untagged

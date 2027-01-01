@@ -91,6 +91,21 @@ Status: foundation baseline; update for every release.
   conflict overwrite, credential leakage, sensitive push payload, local-data
   remanence, hostile file handoff, and app-signing/update substitution.
 
+## Owner and assistant design review
+
+- Exercise package impersonation, malicious starter assets, unsafe updates,
+  wrong-domain cutovers and cross-language leakage of restricted URLs.
+- Separate a recipe publisher, weight publisher, runner, remote provider,
+  requesting user and reviewer. Test a valid signature on hostile content,
+  substituted tokenizers, unsafe loaders, stale grants and hidden instructions
+  in documents, captions, tool results and imported catalogue data.
+- Enforce host-side read boundaries, per-site budgets and cancellation even
+  if the model returns arbitrary text. Inspect worker isolation, logs,
+  telemetry, cache reuse, redacted audit and deletion after backup restore.
+- Test repeated aggregate queries, unsupported causal claims, accidental
+  commercial actions and duplicate recurring jobs. Use the
+  [assistant plan](AI_ASSISTANTS.md) for role and task boundaries.
+
 ## Foundation review cases
 
 - Prevent evidence labels from granting authority or ordering workload

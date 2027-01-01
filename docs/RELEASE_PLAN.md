@@ -19,6 +19,9 @@ v1.100.0+       optional later post-1.0 capability milestone
 ```
 
 The [version guide](VERSION_PLAN.md) indexes the sequence by user outcome.
+The [assistant plan](AI_ASSISTANTS.md) defines the required pre-1.0 tasks,
+third-party model lifecycle and live evaluation rules. AI is optional for every
+installation. Shipping the tested local path is a requirement for 1.0.
 The first release remains v0.1.0. Unreleased work was reordered before the
 first tag. Once a version has evidence or a tag, its identity is permanent.
 
@@ -216,7 +219,7 @@ Goal: Identify blocked implementation paths before choosing providers.
 
 Deliverables:
 
-- Record exact feature trees for sanitization, SQLite, HTTP, TLS, password hashing, WebAuthn, database drivers, OpenBao and Wasm. Separate optional dependencies from critical ones and record alternatives for discussion.
+- Record exact feature trees for sanitization, SQLite, HTTP, TLS, password hashing, WebAuthn, database drivers, OpenBao, Wasm and isolated CPU inference. Assess availability of small third-party models, usable formats, redistribution terms and a no-network runner without selecting or adding one. Separate optional dependencies from critical ones and record alternatives for discussion.
 
 Verification:
 
@@ -6999,7 +7002,7 @@ Exit criteria:
 - Personal and Standard profiles collect no unnecessary cross-site identity, and analytics never becomes content, consent, billing, or authorization authority.
 - `v0.312.0 implementation stop reached. Run pentest for this exact commit.`
 
-## Optional AI assistance
+## AI contracts and evaluation design
 
 ### v0.313.0 — Optional AI Provider And Data-Egress Boundary
 
@@ -7045,13 +7048,13 @@ Exit criteria:
 - AI output cannot become canonical or public without the same human/policy/schema/workflow checks as manually authored content.
 - `v0.314.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.315.0 — AI Live Safety And Cost Matrix
+### v0.315.0 — AI evaluation protocol
 
 Status: planned.
 
 Prerequisites: v0.314.0
 
-Goal: Qualify enabled AI operations against exact provider/model profiles and real abuse/failure cases.
+Goal: Define reproducible qualification before connecting any model. The first three AI milestones establish contracts only.
 
 Deliverables:
 
@@ -7059,7 +7062,7 @@ Deliverables:
 
 Verification:
 
-- Live providers/models pass authorization, classification, region/retention, injection, leakage, cost, cancellation, model drift, outage, stale-source, review, rejection, and no-direct-publication journeys; absent providers fail enabled profiles.
+- Prove fixtures distinguish changed models, failed or missing live evidence, region and retention mismatches, lost consent, leakage, unsupported languages and unapproved actions. Require live runs at implementation and again at v0.424.0 and v0.425.0.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
 Exit criteria:
@@ -7951,13 +7954,1605 @@ Exit criteria:
 - Imported bytes remain quarantined until normal admission succeeds and filesystem layout never becomes publication authority.
 - `v0.355.0 implementation stop reached. Run pentest for this exact commit.`
 
-## Release qualification
+## Building a site without code
 
-### v0.356.0 — Disaster Promotion And Regional Recovery
+### v0.356.0 — Visual brand controls
 
 Status: planned.
 
-Prerequisites: v0.115.0, v0.355.0
+Prerequisites: v0.151.0, v0.152.0, v0.166.0, v0.178.0
+
+Goal: Change the appearance of an existing site from the dashboard.
+
+Deliverables:
+
+- Edit the logo, favicon, palette, typography, spacing and responsive defaults with live narrow and wide previews, contrast checks, undo and reset.
+
+Verification:
+
+- Use only a keyboard to restyle a populated site, reject a broken asset and restore the old settings.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The saved preview matches public output after approval and content revisions do not change.
+- `v0.356.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.357.0 — Page and archive layouts
+
+Status: planned.
+
+Prerequisites: v0.356.0, v0.154.0, v0.168.0
+
+Goal: Choose what visitors see on the home page and on listing pages.
+
+Deliverables:
+
+- Provide visual header, footer, sidebar, menu, static home, posts index, search, archive and missing-page assignments with route conflict warnings.
+
+Verification:
+
+- Switch between blog and static home, paginate a category, check the missing page and revert a failed layout switch.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Every route has one intended layout and a working fallback on both starter themes.
+- `v0.357.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.358.0 — Pattern library
+
+Status: planned.
+
+Prerequisites: v0.153.0, v0.178.0, v0.304.0, v0.356.0
+
+Goal: Let an author assemble common sections without markup.
+
+Deliverables:
+
+- Ship searchable, accessible hero, gallery, testimonial, pricing comparison, call-to-action and contact form patterns with keyboard placement and linked or detached copies.
+
+Verification:
+
+- Insert and reorder patterns on two pages, change the shared copy and verify form permissions and narrow layouts.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A detached copy stays independent and decorative prices cannot alter a checkout quote.
+- `v0.358.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.359.0 — Starter kit format
+
+Status: planned.
+
+Prerequisites: v0.163.0, v0.358.0, v0.341.0
+
+Goal: Define a portable recipe for a site without executable setup steps.
+
+Deliverables:
+
+- Version the manifest for pages, sample assets, theme slots, menu references, language labels, required features, licence and attribution. Exclude credentials, active integrations and live transactions.
+
+Verification:
+
+- Validate broken links, duplicate identifiers, oversized assets, unlicensed samples and missing capabilities before import.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A kit cannot install executable code, grant a permission or activate a service.
+- `v0.359.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.360.0 — Starter kit installation
+
+Status: planned.
+
+Prerequisites: v0.359.0, v0.144.0, v0.157.0
+
+Goal: Choose a working example or start blank.
+
+Deliverables:
+
+- Add a preview gallery, collision and dependency report, private staging area, sample-data labels, replace or skip choices, safe resume and scoped undo.
+
+Verification:
+
+- Interrupt a populated-site import, retry twice, change a page and undo with conflicts.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Nothing publishes automatically and undo cannot erase unrelated or subsequently edited work.
+- `v0.360.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.361.0 — Ready-made websites
+
+Status: planned.
+
+Prerequisites: v0.360.0, v0.339.0, v0.311.0
+
+Goal: Give first-time owners credible starting points.
+
+Deliverables:
+
+- Provide blog, small business, portfolio, restaurant and shop examples with original or licensed assets, editable sample pages, setup tasks and optional-feature alternatives.
+
+Verification:
+
+- Launch each kit from a clean installation and finish its main task. Test missing commerce and booking support and remove every sample.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No sample sends mail, accepts payment or implies that a disabled service is live.
+- `v0.361.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.362.0 — Dashboard package browser
+
+Status: planned.
+
+Prerequisites: v0.166.0, v0.245.0, v0.247.0
+
+Goal: Find a suitable theme or plugin in one place.
+
+Deliverables:
+
+- Show search, filters, locally rendered previews, screenshots, publisher, licence, compatibility, permissions, update history and offline package inspection.
+
+Verification:
+
+- Browse a test registry and an offline bundle, filter incompatible entries and display hostile metadata safely.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Browsing cannot execute package code, activate a package or leak dashboard visits to publishers.
+- `v0.362.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.363.0 — Dashboard installation and updates
+
+Status: planned.
+
+Prerequisites: v0.362.0, v0.246.0, v0.248.0
+
+Goal: Manage themes and plugins without filesystem access.
+
+Deliverables:
+
+- Join preview, signed installation, grant review, update differences, disable, uninstall, data retention and safe-mode recovery in the dashboard.
+
+Verification:
+
+- Install an independent theme and a useful third-party sample plugin, deny a permission increase, simulate a broken update and recover from safe mode.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An owner can restore the working site and its prior permissions without editing a file.
+- `v0.363.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.364.0 — Domain connection assistant
+
+Status: planned.
+
+Prerequisites: v0.122.0, v0.119.0, v0.225.0
+
+Goal: Guide an owner from a preview address to their own domain.
+
+Deliverables:
+
+- Show exact DNS records to copy, status of delegation, ownership and certificate checks, canonical URL preview, cutover, rollback and separate direct or proxy guidance.
+
+Verification:
+
+- Exercise a delegated test zone, delayed verification, certificate failure and a conflicting site through real browser journeys.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The old URL remains usable until cutover succeeds and a failed claim cannot route another site.
+- `v0.364.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Guided installation and maintenance
+
+### v0.365.0 — Bounded package updater
+
+Status: planned.
+
+Prerequisites: v0.94.0, v0.117.0, v0.227.0, v0.228.0
+
+Goal: Offer a safe update path for installer-managed sites.
+
+Deliverables:
+
+- Define a separate restricted updater with an allowlisted signed release channel, anti-downgrade rules, backup preflight, staged switch, migration compatibility checks and recovery handoff.
+
+Verification:
+
+- Run an interrupted package swap, stale manifest and incompatible migration on a disposable installed service.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The host can recover a compatible code and data pair and the web process cannot choose executable paths.
+- `v0.365.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.366.0 — Maintenance dashboard
+
+Status: planned.
+
+Prerequisites: v0.181.0, v0.182.0, v0.365.0
+
+Goal: Make routine maintenance possible from supported graphical installations.
+
+Deliverables:
+
+- Show trusted release details, backup readiness, compatibility, staged handoff to the authorised updater, progress, failure guidance and recovery. Identify externally managed hosts.
+
+Verification:
+
+- Rehearse a signed update, interrupted restart and rollback in the browser. Refuse an untrusted artifact and an unauthorised user.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The owner can verify the running version and recover the original site without granting the web process general host authority.
+- `v0.366.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.367.0 — Graphical installation profile
+
+Status: planned.
+
+Prerequisites: v0.144.0, v0.227.0, v0.365.0
+
+Goal: Give nontechnical owners a starting point before a server exists.
+
+Deliverables:
+
+- Select a reference graphical host in the support matrix and ship a signed guided launcher for Personal sites with private data placement, local ownership handoff, restart and removal options.
+
+Verification:
+
+- Start on a fresh machine without a terminal, cancel halfway, resume, claim the site, reboot and retain the data on uninstall.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A fresh owner reaches the browser safely without a shell or configuration file. Other packaging profiles state their own setup needs.
+- `v0.367.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.368.0 — No-code publishing study
+
+Status: planned.
+
+Prerequisites: v0.180.0, v0.357.0, v0.361.0, v0.363.0, v0.364.0, v0.366.0, v0.367.0
+
+Goal: Observe the entire owner journey with AI absent.
+
+Deliverables:
+
+- Run a clean installation study with first-time owners and assistive-technology users, a controlled domain, task-level time and assistance records, issue owners and retests.
+
+Verification:
+
+- Have participants pick a kit, customise, add a plugin, upload, publish, connect a domain, update and recover using only the interface and in-product guidance.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Each task meets its predeclared completion threshold without maintainer help. A required code edit, terminal step or unresolved blocking failure fails the study.
+- `v0.368.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Languages for owners and visitors
+
+These journeys are built into the CMS. No plugin, agent or AI account is required.
+
+### v0.369.0 — Interface translation catalogues
+
+Status: planned.
+
+Prerequisites: v0.97.0, v0.142.0, v0.342.0
+
+Goal: Make the dashboard and built-in components translatable independently of posts.
+
+Deliverables:
+
+- Extract stable message keys with context, plural rules, typed placeholders, direction, fallback diagnostics and offline catalogue validation for core, themes and plugins.
+
+Verification:
+
+- Run long, bidirectional and missing-string fixtures and reject unsafe interpolation, conflicting namespaces and malformed packages.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Fallback never treats a message as executable markup and coverage reports identify missing strings.
+- `v0.369.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.370.0 — Personal dashboard language
+
+Status: planned.
+
+Prerequisites: v0.369.0, v0.203.0
+
+Goal: Allow a different interface language for every administrator.
+
+Deliverables:
+
+- Add a sign-in language choice, account preference, site default and documented fallback order. Localise errors, recovery and notifications without changing content language.
+
+Verification:
+
+- Use two administrators with different preferences on the same entry, sign out, sign in again and recover one account.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Neither account changes the public site language or the other person's dashboard.
+- `v0.370.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.371.0 — Site language settings
+
+Status: planned.
+
+Prerequisites: v0.302.0, v0.303.0, v0.369.0
+
+Goal: Manage public languages without editing routes or server configuration.
+
+Deliverables:
+
+- Offer enable, default, order, path or verified domain, fallback, hide and retire controls with impact preview for redirects, menus and search indexes.
+
+Verification:
+
+- Add Swedish, English and German, retire a default, test a conflicting slug and restore without losing revisions.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only a valid language configuration can go live and retired translations remain recoverable.
+- `v0.371.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.372.0 — Visitor language switcher
+
+Status: planned.
+
+Prerequisites: v0.371.0, v0.154.0, v0.357.0
+
+Goal: Let visitors change language while staying on the corresponding page.
+
+Deliverables:
+
+- Ship a built-in block for headers, menus, footers and page layouts with native language names, accessible links, current state, direction and explicit missing-translation behavior.
+
+Verification:
+
+- Switch between different translated slugs and verified domains with keyboard, screen reader and scripts disabled. Test draft-only, restricted and absent counterparts.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Every offered destination is visible to that visitor. A missing version never reveals a private slug or silently links to unrelated content.
+- `v0.372.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.373.0 — Remembered visitor choice
+
+Status: planned.
+
+Prerequisites: v0.372.0, v0.305.0
+
+Goal: Keep a deliberate selection across visits when permitted.
+
+Deliverables:
+
+- Define explicit URL precedence, optional first-party preference, reset, consent, suggestion on an unqualified entry route and cache separation. Never pass account tokens between domains.
+
+Verification:
+
+- Test shared caches, explicit deep links, disabled storage, conflicting browser languages, expired preferences and domain changes.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A shared URL stays in its requested language and one visitor cannot set another visitor’s response.
+- `v0.373.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.374.0 — Translation inventory
+
+Status: planned.
+
+Prerequisites: v0.371.0, v0.301.0, v0.234.0
+
+Goal: Show what still needs human work.
+
+Deliverables:
+
+- List missing, draft, in review, current and stale items per locale for pages, patterns, navigation, media, forms, metadata and product descriptions with scoped assignments and counts.
+
+Verification:
+
+- Change a shared source and inspect affected items as a translator, editor and restricted user.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Counts and links match the permitted inventory and editing the source never discards translation work.
+- `v0.374.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.375.0 — Side-by-side translation workspace
+
+Status: planned.
+
+Prerequisites: v0.374.0, v0.148.0, v0.157.0
+
+Goal: Translate and revise content manually without an AI service.
+
+Deliverables:
+
+- Pair source and target blocks, highlight changes since review, protect placeholders and links, show glossary terms, save drafts and preview the target layout.
+
+Verification:
+
+- Translate a page, a menu and an image caption, handle a concurrent source edit, reject a broken placeholder and restore a revision.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Translators can finish with AI disabled and cannot accidentally replace the source.
+- `v0.375.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.376.0 — Translation handoff and publication
+
+Status: planned.
+
+Prerequisites: v0.375.0, v0.101.0, v0.155.0
+
+Goal: Publish the right language versions together or independently.
+
+Deliverables:
+
+- Add translator and reviewer queues, per-locale approvals, required-language checks, scheduled release previews and rollback of linked content.
+
+Verification:
+
+- Approve two locales, hold a third, change the source before scheduled publication and retry after review.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only current approved versions appear in navigation, sitemaps and public search.
+- `v0.376.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.377.0 — Language pack delivery
+
+Status: planned.
+
+Prerequisites: v0.369.0, v0.370.0, v0.363.0
+
+Goal: Ship useful interface translations and support community contributions.
+
+Deliverables:
+
+- Deliver human-reviewed English, Swedish and German core catalogues, signed offline packs, translator guidance, coverage checks, compatible upgrades and rollback.
+
+Verification:
+
+- Install and remove a language pack offline, test wrong versions and review onboarding, commerce, permissions and recovery strings with native speakers.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Required messages are reviewed for each advertised locale and missing optional strings fall back visibly in diagnostics.
+- `v0.377.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.378.0 — Multilingual owner acceptance
+
+Status: planned.
+
+Prerequisites: v0.368.0, v0.373.0, v0.376.0, v0.377.0
+
+Goal: Prove an entire multilingual site works before introducing an assistant.
+
+Deliverables:
+
+- Provide a no-code browser journey from blank site to a translated home page, article, form, product, media, menu and theme with separate admin preferences.
+
+Verification:
+
+- Run with AI and optional cache absent, repeat with each qualified cache, change themes, revise a source, switch languages, restore and recheck public URLs.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Owners and visitors complete the journey with no translation plugin, model, code edit or private-content leak.
+- `v0.378.0 implementation stop reached. Run pentest for this exact commit.`
+
+## AI packages and local inference
+
+### v0.379.0 — AI off and removal contract
+
+Status: planned.
+
+Prerequisites: v0.313.0, v0.345.0, v0.341.0
+
+Goal: Keep a complete CMS with no model or inference service.
+
+Deliverables:
+
+- Define build omission and runtime-off profiles, master and site switches, emergency stop and a minimal operator status page. Default to no model discovery, download, network calls, background jobs or assistant UI for authors.
+
+Verification:
+
+- Compare clean and upgraded installations with no credentials, provider, accelerator or network. Disable during a test request and inspect queues and endpoints.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Off starts no inference process, makes no AI calls and leaves normal authoring, translation and commerce usable.
+- `v0.379.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.380.0 — Model and operation descriptors
+
+Status: planned.
+
+Prerequisites: v0.379.0, v0.185.0
+
+Goal: Describe what a small specialist model can actually do.
+
+Deliverables:
+
+- Version a portable descriptor for immutable artifact identity, format, tokenizer, runtime range, languages and pairs, modalities, context and resource limits, declared tasks, licence, attribution and provenance.
+
+Verification:
+
+- Validate a grammar-only model, a single translation direction and incompatible tokenizers, runtimes, hardware and licences.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A capability claim is visible as untested until its exact model and task pass qualification.
+- `v0.380.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.381.0 — Agent recipe packages
+
+Status: planned.
+
+Prerequisites: v0.380.0, v0.163.0
+
+Goal: Let independent authors supply useful workflows without embedding model code.
+
+Deliverables:
+
+- Specify signed declarative recipes with task identifiers, typed parameters, fixed prompt templates, input and output schemas, required model capabilities, allowed read requests, maximum steps and author terms.
+
+Verification:
+
+- Validate a proofreader and a multi-step writer against fixtures. Reject cycles, hidden scripts, runtime installers, secret placeholders and undeclared tools.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A recipe can be inspected without running it and cannot grant itself access or install a model.
+- `v0.381.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.382.0 — Offline model intake
+
+Status: planned.
+
+Prerequisites: v0.380.0, v0.170.0, v0.163.0
+
+Goal: Import owner-supplied weights as untrusted data.
+
+Deliverables:
+
+- Stream into quota-limited quarantine, verify trusted publisher, pinned digests, format, tokenizer, size and usage terms. Reject executable loaders, custom operators, scripts and external references.
+
+Verification:
+
+- Import a signed test bundle offline, interrupt and resume, then reject tampering, traversal, unexpected files and resource overclaims.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only verified immutable data is available for an explicit loading decision. Import never starts inference.
+- `v0.382.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.383.0 — Isolated runner protocol
+
+Status: planned.
+
+Prerequisites: v0.380.0, v0.108.0, v0.171.0
+
+Goal: Connect to a separately installed local inference process.
+
+Deliverables:
+
+- Define an authenticated local channel, protocol negotiation, model handles, bounded typed frames, streaming, cancellation, health and identity. The broker owns all references and deadlines.
+
+Verification:
+
+- Exercise protocol fixtures for identity mismatch, truncation, replay, unsupported operations, timeouts and late replies.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No response can select a host file, request an arbitrary network call or act as a CMS command.
+- `v0.383.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.384.0 — First local runtime admission
+
+Status: planned.
+
+Prerequisites: v0.383.0, v0.6.0, v0.12.0
+
+Goal: Choose one maintained CPU runtime and a safe data-only model format.
+
+Deliverables:
+
+- Discuss the exact external runtime, licence, format parser, provenance, update policy, native code, dependency graph and containment support with the user before admission. Record exclusions and a removal plan.
+
+Verification:
+
+- Reproduce the inventory and inspect load behavior, custom code restrictions and compatibility on the proposed reference host.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only an explicitly approved runtime and format can proceed. A blocked candidate requires another review, never a custom engine or a policy exception by packaging.
+- `v0.384.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.385.0 — Local runner containment
+
+Status: planned.
+
+Prerequisites: v0.384.0, v0.383.0
+
+Goal: Keep model loading outside the server and its credentials.
+
+Deliverables:
+
+- Launch the approved runner under a separate identity with read-only model handles, private scratch space, no network, no inherited secrets, hard CPU, memory, process and time ceilings and supervised termination.
+
+Verification:
+
+- Use a real isolated worker on the reference OS, deny unsupported confinement, exceed each limit and inspect surviving processes and scratch data.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Worker failure leaves the site responsive and releases resources. Unsupported hosts cannot advertise local inference.
+- `v0.385.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.386.0 — Third-party reference model review
+
+Status: planned.
+
+Prerequisites: v0.380.0, v0.384.0
+
+Goal: Qualify a small independently supplied model for evaluation.
+
+Deliverables:
+
+- Repeat this admission and the following load and offline rehearsal in separate review stops for each additional model before using it. Include a second compatible model for the independent recipe test.
+- Obtain approval for an exact CPU-friendly model, documented redistribution or bring-your-own terms, digest, training provenance disclosures, limitations and a consented test corpus. Do not bundle weights by default.
+
+Verification:
+
+- Verify retrieval from the documented source outside CMS startup and check offline reproducibility and usage restrictions.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An independent tester can obtain the same approved sample legally under the recorded terms or the evaluation remains blocked.
+- `v0.386.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.387.0 — Model load and unload
+
+Status: planned.
+
+Prerequisites: v0.385.0, v0.382.0, v0.386.0
+
+Goal: Manage one selected model predictably on modest hardware.
+
+Deliverables:
+
+- Check disk and memory before load, pin the model and tokenizer, run a synthetic readiness probe, drain, unload and clear per-run context. Start with one active model per isolated worker.
+
+Verification:
+
+- Use an admitted test artifact, simulate insufficient memory, wrong tokenizer, repeated unload and worker death during startup.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The operator sees a specific ready or unavailable state. There is no implicit model substitution or remote fallback.
+- `v0.387.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.388.0 — Disconnected model rehearsal
+
+Status: planned.
+
+Prerequisites: v0.387.0, v0.315.0
+
+Goal: Prove a tiny external model works on a named CPU-only host.
+
+Deliverables:
+
+- Publish a reproducible offline fixture, hardware and memory ceiling, cold and warm timings, load and unload traces and an operation-specific quality baseline.
+
+Verification:
+
+- Run import, load, real inference on synthetic text, cancellation, restart and removal with networking unavailable. Inspect actual traffic and peak memory.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The sample produces a bounded result on the recorded machine without a GPU, account or cloud. This alone grants no permission to use site data.
+- `v0.388.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Agent execution and review
+
+### v0.389.0 — Operation grants and routing
+
+Status: planned.
+
+Prerequisites: v0.379.0, v0.381.0, v0.345.0
+
+Goal: Approve a task for one site, role and model at a time.
+
+Deliverables:
+
+- Resolve operator ceilings, owner consent, user rights and content policy into an expiring grant binding task, purpose, recipe digest, model, provider, data classes, languages and allowed tools.
+
+Verification:
+
+- Try a grammar-only model for translation, a revoked role, another tenant and a replaced model. Repeat on job resume.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only the intersection of live permissions and certified capabilities is usable. Unqualified trials accept synthetic fixtures only.
+- `v0.389.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.390.0 — Source selection and preview
+
+Status: planned.
+
+Prerequisites: v0.389.0, v0.64.0, v0.90.0
+
+Goal: Let an author see and control exactly what goes into a request.
+
+Deliverables:
+
+- Build a bounded read-only source set from selected revisions, approved style guides and glossary entries. Show fields, destination, omissions, size and cost before dispatch.
+
+Verification:
+
+- Select published and private fields, remove an item, change rights and inspect the captured provider payload and logs.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Unauthorised fields and secrets are absent. Changed inputs invalidate the confirmation before dispatch.
+- `v0.390.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.391.0 — Read-only tool broker
+
+Status: planned.
+
+Prerequisites: v0.390.0, v0.236.0, v0.168.0
+
+Goal: Let a recipe request evidence without browsing the whole installation.
+
+Deliverables:
+
+- Offer typed lookups for selected blocks, approved terminology and visible link targets. Scope results to the confirmed set, bind handles to the invocation and label each source as untrusted.
+
+Verification:
+
+- Feed misleading instructions through documents and tool replies, request unselected IDs, replay handles and exceed lookup limits.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Tools cannot widen the source set, write content, fetch URLs, query raw storage or reveal another tenant’s existence.
+- `v0.391.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.392.0 — Resource and cost ledger
+
+Status: planned.
+
+Prerequisites: v0.389.0, v0.108.0, v0.109.0
+
+Goal: Limit individual and aggregate usage before work starts.
+
+Deliverables:
+
+- Reserve calls, context, output, steps, elapsed time, memory and estimated spend by user and site. Set rate limits, reconcile metered use, preserve uncertain charges and display remaining allowance.
+
+Verification:
+
+- Race two workers against the last allowance, lose a metering response, retry and exceed a local time budget.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Concurrency and retries cannot bypass quotas or produce automatic duplicate billing attempts.
+- `v0.392.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.393.0 — Bounded agent execution
+
+Status: planned.
+
+Prerequisites: v0.391.0, v0.392.0, v0.383.0
+
+Goal: Run a chosen recipe one step at a time.
+
+Deliverables:
+
+- Implement a host-controlled step interpreter with immutable inputs, allowed next steps, per-step reauthorisation, typed tool results, stop reasons and cancellation propagation.
+
+Verification:
+
+- Execute outline, source check and draft on fixtures. Inject a loop, invented tool, prompt override, late response and revocation between steps.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The host terminates the run within its budget. Prompt text cannot grant authority, start another agent or send messages.
+- `v0.393.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.394.0 — Durable run recovery
+
+Status: planned.
+
+Prerequisites: v0.393.0, v0.111.0
+
+Goal: Make long tasks safe to pause, cancel and retry.
+
+Deliverables:
+
+- Persist minimal run state, per-item idempotency, job leases, progress, expiry and cancellation. Revalidate source, model and grants on resume and discard expired results.
+
+Verification:
+
+- Kill a worker after dispatch and before save, replay a response, revoke an assignment during restart and disable the site.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Each result produces at most one proposal. Ambiguous provider work waits for reconciliation and cancelled work cannot reappear.
+- `v0.394.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.395.0 — Structured suggestion validation
+
+Status: planned.
+
+Prerequisites: v0.393.0, v0.314.0, v0.139.0
+
+Goal: Convert untrusted output into safe proposed edits.
+
+Deliverables:
+
+- Parse bounded operation-specific changes against the exact document schema. Allow only selected fields, known block types and verified references. Treat fragments as inert text until validated.
+
+Verification:
+
+- Return markup, hidden instructions, invented citations, invalid paths, broken links, unsupported fields and oversized output.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Invalid output never reaches the renderer or canonical content. Empty or uncertain results allow an explicit refusal.
+- `v0.395.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.396.0 — Review inbox and attribution
+
+Status: planned.
+
+Prerequisites: v0.395.0, v0.394.0, v0.157.0, v0.127.0
+
+Goal: Make authors responsible for what they choose to use.
+
+Deliverables:
+
+- Show old and proposed values, source links, warnings, model and recipe identity, costs and reviewer actions. Support per-change edit, accept into a private draft, reject, undo and stale detection.
+
+Verification:
+
+- Race an edit with acceptance, accept only one change, revoke the reviewer and try to bypass an existing approval policy.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only an authorised human can turn a current suggestion into a draft. Publishing remains a separate normal action.
+- `v0.396.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.397.0 — Assistant privacy and deletion
+
+Status: planned.
+
+Prerequisites: v0.396.0, v0.341.0, v0.115.0
+
+Goal: Limit the lifetime of prompts, results and model context.
+
+Deliverables:
+
+- Keep context ephemeral by default, protect retained proposals with source visibility, propagate deletion, isolate caches, redact telemetry and document remote retention limits and restore tombstones.
+
+Verification:
+
+- Delete a source and an account during review, restore a backup, inspect audit and crash diagnostics and run two tenants consecutively.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Access loss blocks subsequent reads and approvals. Restored data cannot revive deleted proposals or reusable model context.
+- `v0.397.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.398.0 — Agent and model library
+
+Status: planned.
+
+Prerequisites: v0.388.0, v0.397.0, v0.363.0
+
+Goal: Give owners a graphical way to choose a model and an agent independently.
+
+Deliverables:
+
+- Show publisher, task and language fit, licences, resource estimates, local or remote destination, access summary, trial on sample text, explicit activation and unload controls.
+
+Verification:
+
+- Import a local proofreader offline, try an incompatible writing recipe, inspect denied tasks and uninstall while preserving human edits.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An owner can complete setup without code. Actual site work stays locked until task qualification and approval.
+- `v0.398.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.399.0 — Updates and emergency withdrawal
+
+Status: planned.
+
+Prerequisites: v0.398.0, v0.94.0, v0.245.0
+
+Goal: Handle changed weights, prompts, terms and compromised publishers.
+
+Deliverables:
+
+- Stage updates by digest, compare permissions and terms, invalidate prior evaluations, require fresh approval, support rollback to eligible versions and broadcast revocation to running workers.
+
+Verification:
+
+- Change only the recipe, revoke a key while disconnected and retry an old queued request after an upgrade.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An unapproved or revoked combination cannot run. A failed upgrade leaves a safe old version or a clear disabled state.
+- `v0.399.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.400.0 — Independent agent author kit
+
+Status: planned.
+
+Prerequisites: v0.399.0, v0.249.0
+
+Goal: Let an outside author build a compatible assistant without private APIs.
+
+Deliverables:
+
+- Publish recipe schemas, signing and packaging instructions, model descriptor examples, negative fixtures, conformance runner and a sample agent with no bundled weights.
+
+Verification:
+
+- Have an independent author package a second recipe, test it offline, install it, update and remove it through the dashboard.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A recipe runs against two compatible model descriptors in the synthetic conformance suite without changing CMS code or inheriting grants. Repeat with real admitted models during live qualification.
+- `v0.400.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Optional remote inference
+
+These milestones are independent of local qualification. Repeat the three
+stops for each additional provider. Missing remote evidence blocks that
+provider and all claims that depend on it.
+
+### v0.401.0 — Remote provider admission
+
+Status: planned.
+
+Prerequisites: v0.313.0, v0.345.0, v0.242.0
+
+Goal: Review a separately enabled hosted or operator-run inference endpoint.
+
+Deliverables:
+
+- Require explicit approval of the provider, protocol, region, processing terms, retention, training controls, deletion support, model identity, billing and client dependencies. Document what cannot be independently verified.
+
+Verification:
+
+- Compare changed terms, mutable model aliases, unavailable deletion evidence and incompatible data classes against site policy.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Unacceptable or unverifiable mandatory controls block the remote profile without affecting local use.
+- `v0.401.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.402.0 — Remote transport adapter
+
+Status: planned.
+
+Prerequisites: v0.401.0, v0.390.0, v0.392.0, v0.395.0
+
+Goal: Send only a previously approved task to one verified destination.
+
+Deliverables:
+
+- Use a dedicated outbound broker with exact endpoint, authenticated transport, secret handles, no redirection or provider tools, field minimisation, explicit cost ceiling and bounded streaming.
+
+Verification:
+
+- Inspect request bodies and diagnostics, simulate destination changes, timeout after billing, excessive output and expired credentials.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No recipe sees credentials. An unavailable endpoint cannot trigger a different provider or an implicit retry.
+- `v0.402.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.403.0 — Live remote qualification
+
+Status: planned.
+
+Prerequisites: v0.402.0, v0.399.0, v0.315.0
+
+Goal: Prove each remote integration using a real test account and synthetic site.
+
+Deliverables:
+
+- Record exact model identity, processing region, declared retention limits, cancellation semantics, charge reconciliation and outage behavior for the named integration.
+
+Verification:
+
+- Run through the dashboard, observe actual egress, withdraw approval, simulate partial service, rotate credentials and compare an offline-only site.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only the tested remote profile may be offered for task qualification. Offline sites never contact the endpoint.
+- `v0.403.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Editorial and translation assistants
+
+Each task adds a launchable workflow with an actual suitable model and a
+manual alternative. A task may run on test fixtures before qualification,
+but only a qualified profile can receive real site data. Use the same rule
+for commerce and site feedback.
+
+### v0.404.0 — Per-task evaluation harness
+
+Status: planned.
+
+Prerequisites: v0.388.0, v0.399.0, v0.315.0
+
+Goal: Define what useful and safe means before advertising a task.
+
+Deliverables:
+
+- Build versioned synthetic and licensed evaluation sets, manual baselines, independent reviewer rubrics, per-language pass thresholds, abstention cases, repeated-run variance and regression reports. Bind results to the exact runtime, recipe and model.
+
+Verification:
+
+- Run good, weak, unsupported and changed profiles through the same harness. Remove a required reviewer or a critical safety case.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Unknown or regressed tasks remain unavailable. Every later assistant requires its own live evaluation before activation.
+- `v0.404.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.405.0 — Grammar and spelling
+
+Status: planned.
+
+Prerequisites: v0.404.0, v0.396.0, v0.375.0
+
+Goal: Offer precise corrections for selected text with a small local model.
+
+Deliverables:
+
+- Return span-level spelling, punctuation and grammar suggestions with explanations, language choice, ignore-once and approved terminology. Preserve formatting, names, quotations and code.
+
+Verification:
+
+- Run offline on a real model against clean and erroneous passages, mixed scripts, technical terms and changed offsets. Measure false corrections and missed errors.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A reviewer accepts one correction without rewriting adjacent blocks. A qualified offline profile is required for this first task.
+- `v0.405.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.406.0 — Clarity and house style
+
+Status: planned.
+
+Prerequisites: v0.405.0, v0.390.0
+
+Goal: Help an editor adapt a passage without losing its meaning.
+
+Deliverables:
+
+- Provide tone, reading-level and plain-language variants using a selected style sheet, locked facts and a comparison of changed names, dates, units and numbers.
+
+Verification:
+
+- Compare edited copy with source facts, test ambiguous phrasing, unavailable style references and protected quotes.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Potential meaning changes are highlighted and the author can retain the original or adopt individual edits.
+- `v0.406.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.407.0 — Evidence-backed article outline
+
+Status: planned.
+
+Prerequisites: v0.404.0, v0.391.0
+
+Goal: Turn a brief and selected sources into an editorial plan.
+
+Deliverables:
+
+- Produce a proposed title, audience, headings, questions and evidence links. Distinguish supplied claims, missing sources and creative suggestions.
+
+Verification:
+
+- Request a factual outline from conflicting sources and a brief with no references. Remove access to one source during review.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- A writer can inspect each evidence link and unsupported claims never acquire fabricated source identifiers.
+- `v0.407.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.408.0 — Full post drafting
+
+Status: planned.
+
+Prerequisites: v0.407.0, v0.148.0, v0.396.0
+
+Goal: Write a complete unpublished article on request.
+
+Deliverables:
+
+- Generate a bounded structured post from a brief or approved outline, with headings, paragraphs, citations, uncertainty notes and section-level regeneration preserving locked manual edits.
+
+Verification:
+
+- Generate a long post, interrupt a section, retry, remove a cited revision and compare the public feed and scheduled jobs before and after.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only a reviewable proposal appears. Human acceptance creates a private revision with attribution and cannot publish or schedule it.
+- `v0.408.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.409.0 — Recurring draft assistant
+
+Status: planned.
+
+Prerequisites: v0.408.0, v0.394.0, v0.109.0, v0.155.0
+
+Goal: Let an editor automatically prepare posts for a regular column.
+
+Deliverables:
+
+- Define an expiring opt-in schedule tied to a named editor, source rules, frequency, spend ceiling, maximum pending proposals, duplicate detection and an inbox destination.
+
+Verification:
+
+- Run a weekly digest twice across a clock transition, remove the editor, withdraw a source, pause the run and restore a backup.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- One period yields at most one private proposal. No unattended publication, notification campaign or automatic restart after restore is possible.
+- `v0.409.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.410.0 — Summaries and discovery metadata
+
+Status: planned.
+
+Prerequisites: v0.408.0, v0.107.0, v0.168.0
+
+Goal: Suggest titles, excerpts, search descriptions, tags and related pages.
+
+Deliverables:
+
+- Generate field-specific alternatives with character budgets and visible links to existing terms and accessible pages. Keep canonical URL and visibility controls outside the output schema.
+
+Verification:
+
+- Review a teaser for a restricted article, test unknown taxonomy and repeat in a second locale.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only safe fields reach the review screen and private text cannot leak through public snippets.
+- `v0.410.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.411.0 — Accessibility suggestions
+
+Status: planned.
+
+Prerequisites: v0.404.0, v0.175.0, v0.178.0
+
+Goal: Help authors improve alternative text, captions and heading clarity.
+
+Deliverables:
+
+- Use selected descriptions and context by default. Require a separately qualified image-capable profile and explicit derivative preview for visual input. Allow decorative and uncertain results.
+
+Verification:
+
+- Review product images, decorative items, duplicate captions and an unavailable image model. Inspect image metadata and screen-reader output.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No original image is sent implicitly. Human confirmation and ordinary accessibility checks remain required.
+- `v0.411.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.412.0 — Translation glossary controls
+
+Status: planned.
+
+Prerequisites: v0.375.0, v0.404.0
+
+Goal: Apply site terminology and preserve meaning across languages.
+
+Deliverables:
+
+- Support pair-specific approved terms, names, forbidden substitutions, tone, non-translatable fragments and protected placeholder maps with version history.
+
+Verification:
+
+- Change a glossary mid-job and test plural forms, right-to-left passages, links, brand names, prices and units.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An unknown language direction or altered protected token blocks acceptance and the original is preserved.
+- `v0.412.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.413.0 — Assisted page translation
+
+Status: planned.
+
+Prerequisites: v0.412.0, v0.396.0, v0.376.0
+
+Goal: Translate an individual page into a selected language for review.
+
+Deliverables:
+
+- Propose aligned target blocks, slug, media labels and metadata with glossary references, source revision, target revision and explanations for unresolved phrases.
+
+Verification:
+
+- Use qualified language pairs, review side by side, preserve a hand-edited paragraph, test target collision and retranslate after a source edit.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No manual translation is overwritten and only a translator with current access can save an accepted draft.
+- `v0.413.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.414.0 — Whole-site translation planner
+
+Status: planned.
+
+Prerequisites: v0.413.0, v0.374.0, v0.339.0
+
+Goal: Show the full scope and cost of translating a site before running it.
+
+Deliverables:
+
+- Inventory selected pages, shared sections, menus, theme strings, forms, products, image labels and SEO text. Deduplicate references, exclude personal and transactional data and show per-language omissions and estimates.
+
+Verification:
+
+- Plan a multilingual shop with existing translations, shared blocks and missing capabilities. Compare counts and verify that planning dispatches nothing.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- An owner can exclude any item and approve a bounded immutable work list without paying for inference during planning.
+- `v0.414.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.415.0 — Resumable site translation
+
+Status: planned.
+
+Prerequisites: v0.414.0, v0.394.0, v0.392.0
+
+Goal: Prepare translated drafts at site scale without losing work.
+
+Deliverables:
+
+- Process the approved list with per-item status, incremental changes, cancellation, pause at budget, deduplicated retries and locale-specific reviewer queues.
+
+Verification:
+
+- Stop halfway, change a shared header, revoke a translator, edit an existing translation, restart and inspect partial results.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Completed items are not silently charged twice. Stale or conflicting items wait for a fresh decision and no batch publishes automatically.
+- `v0.415.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.416.0 — Translated site review
+
+Status: planned.
+
+Prerequisites: v0.415.0, v0.378.0, v0.376.0
+
+Goal: Let reviewers inspect proposed languages in context before release.
+
+Deliverables:
+
+- Provide linked private previews, unresolved-item filters, direction and overflow checks, broken-link reports and explicit handoff to normal publication.
+
+Verification:
+
+- Translate a sample shop into two target languages, withhold one, publish the reviewed one manually, switch themes, verify public language links and roll back.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The visitor sees only approved translations and the retained source can still be translated entirely by hand.
+- `v0.416.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Commerce and site feedback
+
+### v0.417.0 — Catalogue quality assistant
+
+Status: planned.
+
+Prerequisites: v0.404.0, v0.316.0, v0.175.0
+
+Goal: Give a merchant a review list of incomplete or inconsistent listings.
+
+Deliverables:
+
+- Compare declared attributes, variants, descriptions, units and media labels. Cite the affected fields, rank by severity and distinguish deterministic validation from model suggestions.
+
+Verification:
+
+- Use a catalogue with missing dimensions, contradictory variants, duplicate descriptions and deliberately incomplete evidence.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Every finding links to authorised evidence or is marked uncertain. No listing or inventory changes during the scan.
+- `v0.417.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.418.0 — Product copy assistant
+
+Status: planned.
+
+Prerequisites: v0.417.0, v0.396.0, v0.413.0
+
+Goal: Prepare product descriptions and translations from approved facts.
+
+Deliverables:
+
+- Generate short and long copy, comparison text and locale variants with locked specifications and claims requiring evidence. Exclude amounts, stock and regulated promises from editable suggestions.
+
+Verification:
+
+- Try conflicting dimensions, invented certification, unsupported claims, altered numbers and a discontinued item.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Only reviewed text fields can move into product drafts. Authoritative price, tax, availability and checkout facts stay unchanged.
+- `v0.418.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.419.0 — Merchant metrics snapshot
+
+Status: planned.
+
+Prerequisites: v0.312.0, v0.339.0, v0.341.0
+
+Goal: Supply reliable evidence for commerce feedback without customer records.
+
+Deliverables:
+
+- Compute deterministic per-currency aggregates for views, conversion stages, unavailable items, returns and refunds with date windows, denominators, consent, minimum cohort sizes, overlap controls and freshness labels.
+
+Verification:
+
+- Reconcile against a test shop with refunds, bots, missing consent, low volumes, repeated narrow filters, late orders and mixed currencies.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Authorised owners can inspect the same report without AI. No raw customer, payment or individual order data enters the model context.
+- `v0.419.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.420.0 — Store performance feedback
+
+Status: planned.
+
+Prerequisites: v0.419.0, v0.404.0, v0.391.0
+
+Goal: Explain what changed in a shop and suggest what to investigate.
+
+Deliverables:
+
+- Return prioritised observations with metric identifiers, date ranges, known gaps, plausible alternatives and low-risk manual experiments. Render all numbers from the trusted snapshot.
+
+Verification:
+
+- Compare normal and sparse shops, a stockout, a seasonal shift and a missing funnel step. Challenge invented totals and unsupported causal explanations.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Each displayed number reconciles to the report. Weak evidence produces an explicit limitation, not a confident recommendation.
+- `v0.420.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.421.0 — Storefront friction review
+
+Status: planned.
+
+Prerequisites: v0.417.0, v0.420.0, v0.357.0
+
+Goal: Help an owner find practical improvements to the shopping experience.
+
+Deliverables:
+
+- Review an approved public projection for unclear product information, missing delivery guidance, inconsistent navigation and accessibility barriers. Link each finding to a reproducible page check.
+
+Verification:
+
+- Test a multilingual shop with broken navigation, hidden products and malicious review text. Reject requests to order, reprice, refund or message a customer.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The report contains verifiable manual next steps and has no transactional or customer-contact authority.
+- `v0.421.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.422.0 — Editorial site audit
+
+Status: planned.
+
+Prerequisites: v0.404.0, v0.374.0, v0.168.0, v0.107.0
+
+Goal: Help owners find stale content, broken internal links and missing translations.
+
+Deliverables:
+
+- Use deterministic link and revision checks first. Let the model group confirmed findings, explain impact and propose a prioritised maintenance list with source links.
+
+Verification:
+
+- Scan an edited site with private routes, stale translations, duplicate headings and an untrusted external URL. Repeat with AI disabled.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- The base report remains useful offline without AI. Suggestions cannot crawl outside approved pages or alter routes.
+- `v0.422.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Assistant qualification
+
+### v0.423.0 — AI disabled parity
+
+Status: planned.
+
+Prerequisites: v0.379.0, v0.378.0, v0.419.0, v0.422.0
+
+Goal: Keep non-AI operation a tested product profile.
+
+Deliverables:
+
+- Record an AI-free installation, a disabled build and a previously enabled site after withdrawal. Compare manual editing, translations, plugins, commerce, backup and recovery.
+
+Verification:
+
+- Run ordinary journeys disconnected from AI infrastructure. Inspect jobs, data exports, outbound traffic, model caches and privacy settings after restore.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- No required workflow depends on a provider, prompt, licence acceptance or model download.
+- `v0.423.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.424.0 — Assistant quality and cost qualification
+
+Status: planned.
+
+Prerequisites: v0.404.0, v0.406.0, v0.409.0, v0.410.0, v0.411.0, v0.416.0, v0.418.0, v0.421.0, v0.422.0
+
+Goal: Establish which tasks and language pairs are genuinely helpful.
+
+Deliverables:
+
+- Publish exact evaluated profiles, human comparisons, unsupported tasks, hardware envelopes, latency, cost ceilings and measured failure rates by task. Include third-party authors and nontechnical reviewers.
+
+Verification:
+
+- Run every required task with real approved models on held-out examples. Have editors, translators and merchants review output blind against the manual baseline.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Each required task meets its rubric with at least one real local profile. Repeat an independent recipe on two admitted models. Scores cannot mask a failed language pair, unsafe result or unsupported feature.
+- `v0.424.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.425.0 — Agent safety and failure qualification
+
+Status: planned.
+
+Prerequisites: v0.424.0, v0.397.0, v0.399.0, v0.400.0
+
+Goal: Verify authority boundaries under live model behavior and infrastructure failures.
+
+Deliverables:
+
+- Maintain an independent misuse corpus and recovery runbooks for local and every enabled remote profile. Include indirect instructions in imported pages, captions and catalogue fields.
+
+Verification:
+
+- Run with real workers, tenant changes, role withdrawal, stale queues, exhausted resources, crashes, changed model identity and an unavailable provider. Inspect public state and data destinations.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Any unauthorised read, transfer, publication, commerce mutation, unbounded run or unresolved release-blocking finding stops qualification.
+- `v0.425.0 implementation stop reached. Run pentest for this exact commit.`
+
+### v0.426.0 — Assisted owner acceptance
+
+Status: planned.
+
+Prerequisites: v0.423.0, v0.425.0, v0.368.0
+
+Goal: Prove the optional assistant is usable end to end before feature freeze.
+
+Deliverables:
+
+- Use the same installed site and a separately supplied model and recipe. Record assisted and manual task completion, corrections, costs and operator recovery with first-time owners.
+
+Verification:
+
+- Install offline, correct text, draft a post, translate a site and review shop feedback using qualified models for each task. Switch agents, reject suggestions, unload and return to manual operation.
+- Run the inherited repository, security, documentation, platform, and release-evidence gates.
+
+Exit criteria:
+
+- Owners finish without code, know what left their site and can undo accepted edits. No single model is required to handle every task.
+- `v0.426.0 implementation stop reached. Run pentest for this exact commit.`
+
+## Release qualification
+
+### v0.427.0 — Disaster Promotion And Regional Recovery
+
+Status: planned.
+
+Prerequisites: v0.115.0, v0.355.0, v0.426.0
 
 Goal: Promote a verified restore without reviving stale authority or violating region and topology constraints.
 
@@ -7973,13 +9568,13 @@ Verification:
 Exit criteria:
 
 - Only one authorized topology accepts mutations after promotion, and every production profile has a rehearsed promotion/failback path.
-- `v0.356.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.427.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.357.0 — Upgrade And Rollback Qualification
+### v0.428.0 — Upgrade And Rollback Qualification
 
 Status: planned.
 
-Prerequisites: v0.356.0
+Prerequisites: v0.427.0
 
 Goal: Prove every supported installation can upgrade or return safely within its declared rollback window.
 
@@ -7995,13 +9590,13 @@ Verification:
 Exit criteria:
 
 - Every supported upgrade fixture completes or returns to the declared recovery point.
-- `v0.357.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.428.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.358.0 — Long-Run Endurance And Resource Qualification
+### v0.429.0 — Long-Run Endurance And Resource Qualification
 
 Status: planned.
 
-Prerequisites: v0.357.0
+Prerequisites: v0.428.0
 
 Goal: Find leaks, drift, starvation, and recovery defects independently from migration correctness.
 
@@ -8017,13 +9612,13 @@ Verification:
 Exit criteria:
 
 - Every production profile has a reproducible long-run workload and no unexplained unbounded resource growth or starvation.
-- `v0.358.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.429.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.359.0 — Final supported installation journeys
+### v0.430.0 — Final supported installation journeys
 
 Status: planned.
 
-Prerequisites: v0.357.0, v0.358.0, v0.227.0, v0.228.0, v0.251.0, v0.339.0, v0.342.0, v0.202.0
+Prerequisites: v0.428.0, v0.429.0, v0.227.0, v0.228.0, v0.251.0, v0.339.0, v0.342.0, v0.202.0, v0.378.0, v0.423.0, v0.426.0
 
 Goal: Prove each published installation works after all feature changes.
 
@@ -8033,19 +9628,19 @@ Deliverables:
 
 Verification:
 
-- Run every required clean-install, account, publishing, update, rollback and isolated recovery journey on signed packages. Include outages of all enabled optional services.
+- Run every required clean-install, account, publishing, update, rollback and isolated recovery journey on signed packages. Repeat the no-code multilingual site, independent package and merchant journeys with AI absent, then the assisted journeys against real approved models. Include outages of all enabled optional services.
 - Run the inherited repository, security, documentation, platform, and release-evidence gates.
 
 Exit criteria:
 
 - No missing or skipped scenario can yield a supported configuration. Reviewers can reproduce each result from its manifest.
-- `v0.359.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.430.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.360.0 — Contract Inventory And Semantic Freeze
+### v0.431.0 — Contract Inventory And Semantic Freeze
 
 Status: planned.
 
-Prerequisites: v0.359.0
+Prerequisites: v0.430.0
 
 Goal: Freeze every public/portable contract only after compatibility and migration evidence.
 
@@ -8061,13 +9656,13 @@ Verification:
 Exit criteria:
 
 - Every public contract has an owner, compatibility result and supported migration path.
-- `v0.360.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.431.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.361.0 — Full Internal Security Campaign
+### v0.432.0 — Full Internal Security Campaign
 
 Status: planned.
 
-Prerequisites: v0.360.0
+Prerequisites: v0.431.0
 
 Goal: Run the complete cross-surface security campaign after contract freeze and before release qualification.
 
@@ -8083,13 +9678,13 @@ Verification:
 Exit criteria:
 
 - Security review is not hidden inside compatibility freeze, and any semantic fix repeats affected freeze and campaign evidence.
-- `v0.361.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.432.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.362.0 — Non-Skippable Release Qualification Matrix
+### v0.433.0 — Non-Skippable Release Qualification Matrix
 
 Status: planned.
 
-Prerequisites: v0.361.0
+Prerequisites: v0.432.0
 
 Goal: Turn all 1.0 support claims into required release-CI and clean-environment evidence.
 
@@ -8105,13 +9700,13 @@ Verification:
 Exit criteria:
 
 - Every enabled 1.0 profile and support-matrix cell has fresh required evidence for the exact candidate commit; optional absent profiles are clearly not claimed.
-- `v0.362.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.433.0 implementation stop reached. Run pentest for this exact commit.`
 
-### v0.363.0 — Feature-Complete 1.0 Baseline
+### v0.434.0 — Feature-Complete 1.0 Baseline
 
 Status: planned.
 
-Prerequisites: v0.362.0
+Prerequisites: v0.433.0
 
 Goal: Stop feature work and prepare exact release candidates.
 
@@ -8127,7 +9722,7 @@ Verification:
 Exit criteria:
 
 - Every proposed release profile has a reproducible installation and a closed evidence checklist.
-- `v0.363.0 implementation stop reached. Run pentest for this exact commit.`
+- `v0.434.0 implementation stop reached. Run pentest for this exact commit.`
 
 ## Release candidates and production
 
@@ -8135,7 +9730,7 @@ Exit criteria:
 
 Status: planned.
 
-Prerequisites: v0.363.0
+Prerequisites: v0.434.0
 
 Goal: expose the feature-complete baseline to production-shaped external testing without adding new subsystems.
 
@@ -9481,7 +11076,7 @@ A release is split whenever its implementation, review, verification, or pentest
 Every requirement, threat, support claim, migration, recovery action, manual
 review, and executable scenario has one owning milestone in the foundation
 registry. New discoveries are inserted at the earliest safe dependency point,
-not hidden in `v0.363.0`, a release candidate, or a generic hardening stop.
+not hidden in `v0.434.0`, a release candidate, or a generic hardening stop.
 Admission, semantic implementation, and live qualification remain separate for
 external security foundations and providers. Integration milestones may join
 earlier evidence, but do not absorb unfinished subsystem behavior.

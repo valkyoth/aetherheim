@@ -39,6 +39,11 @@ foundation for Aetherheim. It is not a usable CMS release.
 
 ## Roadmap and compatibility
 
+The pre-1.0 plan now requires complete no-code, multilingual and
+[optional assistant](../docs/AI_ASSISTANTS.md) journeys. The last eight
+pre-candidate milestones move to v0.427.0–v0.434.0. These are roadmap
+changes only. The foundation has no model, agent, updater or website UI.
+
 The [version guide](../docs/VERSION_PLAN.md) indexes the reordered, untagged
 work. The first local publication is planned for v0.33.0. Existing private
 foundation callers should replace numeric assurance ordering with explicit
